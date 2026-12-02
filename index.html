@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitty Vận Tải — Điều Phối & Báo Cáo Pro (2023 - 2027)</title>
+  <meta name="theme-color" content="#0284C7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kitty Vận Tải" />
+  <!-- Favicon: Hello Kitty Lái Xe Màu Xanh -->
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 140'%3E%3Crect width='160' height='140' rx='32' fill='%23E0F2FE'/%3E%3Crect x='14' y='58' width='52' height='46' rx='10' fill='%2338BDF8' stroke='%230284C7' stroke-width='4'/%3E%3Cpath d='M62 66 H112 Q128 66 134 80 L142 94 Q146 104 136 104 H62 Z' fill='%2338BDF8' stroke='%230284C7' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M68 70 H108 Q118 70 123 82 H68 Z' fill='%23E0F2FE' stroke='%230284C7' stroke-width='3'/%3E%3Cpath d='M78 48 L72 30 L90 40 Z' fill='%23FFFFFF' stroke='%231E293B' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M114 48 L120 30 L102 40 Z' fill='%23FFFFFF' stroke='%231E293B' stroke-width='3' stroke-linejoin='round'/%3E%3Cellipse cx='96' cy='58' rx='24' ry='19' fill='%23FFFFFF' stroke='%231E293B' stroke-width='3'/%3E%3Ccircle cx='86' cy='58' r='2.6' fill='%231E293B'/%3E%3Ccircle cx='106' cy='58' r='2.6' fill='%231E293B'/%3E%3Cellipse cx='96' cy='62' rx='3.2' ry='2.2' fill='%23FFD54F' stroke='%231E293B' stroke-width='1.5'/%3E%3Cg transform='translate(106, 37) rotate(18)'%3E%3Cellipse cx='-7' cy='0' rx='7' ry='5' fill='%23FF2E7E' stroke='%231E293B' stroke-width='2'/%3E%3Cellipse cx='7' cy='0' rx='7' ry='5' fill='%23FF2E7E' stroke='%231E293B' stroke-width='2'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23E91E63' stroke='%231E293B' stroke-width='2'/%3E%3C/g%3E%3Cellipse cx='138' cy='90' rx='5' ry='6' fill='%23FEF08A' stroke='%230284C7' stroke-width='2.5'/%3E%3Ccircle cx='42' cy='106' r='14' fill='%23334155' stroke='%230F172A' stroke-width='3'/%3E%3Ccircle cx='42' cy='106' r='6' fill='%23E2E8F0'/%3E%3Ccircle cx='116' cy='106' r='14' fill='%23334155' stroke='%230F172A' stroke-width='3'/%3E%3Ccircle cx='116' cy='106' r='6' fill='%23E2E8F0'/%3E%3C/svg%3E" />
+  <link id="app-apple-icon" rel="apple-touch-icon" href="" />
+  <!-- Google Fonts: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (XLSX) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Quicksand', 'Nunito', 'sans-serif'],
+          },
+          colors: {
+            kitty: {
+              bg: '#F0F9FF',
+              card: '#FFFFFF',
+              border: '#BAE6FD',
+              soft: '#E0F2FE',
+              pink: '#0EA5E9',
+              deep: '#0284C7',
+              dark: '#0C4A6E',
+              text: '#1E293B',
+              sky: '#38BDF8',
+              skydeep: '#0369A1',
+            }
+          },
+          boxShadow: {
+            kitty: '0 8px 24px -6px rgba(2, 132, 199, 0.16)',
+            'kitty-sm': '0 4px 12px -2px rgba(2, 132, 199, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F0F9FF;
+      color: #1E293B;
+      font-family: 'Quicksand', 'Nunito', sans-serif;
+      background-image: radial-gradient(#BAE6FD 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #E0F2FE; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #7DD3FC; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0284C7; }
+
+    .kitty-card {
+      background: #FFFFFF;
+      border: 1.5px solid #BAE6FD;
+      border-radius: 1.25rem;
+      box-shadow: 0 8px 24px -6px rgba(2, 132, 199, 0.14);
+    }
+    .kitty-btn {
+      background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .kitty-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+    }
+    .kitty-tab-active {
+      background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.32);
+    }
+    .table-sticky th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #E0F2FE;
+    }
+    @keyframes floatBow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+    .animate-bow { animation: floatBow 3s ease-in-out infinite; }
+    @keyframes driveBounce {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-3px) rotate(-1deg); }
+      75% { transform: translateY(-2px) rotate(1deg); }
+    }
+    .animate-drive { animation: driveBounce 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ==================== CUSTOM CONFIRM / INPUT MODAL ==================== -->
+  <div id="custom-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-sky-950/40 backdrop-blur-sm p-4">
+    <div class="kitty-card w-full max-w-lg p-6 relative animate-[fadeIn_0.2s_ease]">
+      <div class="flex items-center justify-between border-b border-sky-100 pb-3 mb-4">
+        <h3 id="modal-title" class="text-lg font-extrabold text-kitty-deep flex items-center gap-2"></h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="max-h-[70vh] overflow-y-auto pr-1 text-sm"></div>
+      <div id="modal-footer" class="mt-5 pt-3 border-t border-sky-100 flex justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="kitty-card w-full max-w-md p-7 md:p-8 relative overflow-hidden">
+      <!-- Decorative blue blobs -->
+      <div class="absolute -top-12 -right-12 w-36 h-36 bg-sky-100 rounded-full opacity-80 pointer-events-none"></div>
+      <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-sky-100 rounded-full opacity-80 pointer-events-none"></div>
+
+      <div class="relative z-10 text-center">
+        <!-- Hello Kitty Lái Xe Màu Xanh SVG Illustration -->
+        <div class="w-40 h-32 mx-auto mb-2 animate-drive">
+          <svg viewBox="0 0 180 140" class="w-full h-full drop-shadow-md">
+            <!-- Bóng dưới xe -->
+            <ellipse cx="90" cy="126" rx="68" ry="7" fill="#BAE6FD" opacity="0.7"/>
+            <!-- Thùng xe tải màu xanh dương pastel -->
+            <rect x="16" y="54" width="60" height="52" rx="11" fill="#38BDF8" stroke="#0284C7" stroke-width="3.5"/>
+            <rect x="24" y="63" width="44" height="20" rx="6" fill="#E0F2FE" opacity="0.85"/>
+            <text x="46" y="77" text-anchor="middle" font-size="10" font-weight="800" fill="#0284C7" font-family="Quicksand, sans-serif">KITTY</text>
+            <!-- Nơ hồng nhỏ trang trí trên thùng xe -->
+            <circle cx="46" cy="94" r="4" fill="#FF4D94"/>
+            <ellipse cx="39" cy="94" rx="5" ry="3.5" fill="#FF85B3"/>
+            <ellipse cx="53" cy="94" rx="5" ry="3.5" fill="#FF85B3"/>
+            <!-- Đầu xe màu xanh -->
+            <path d="M72 64 H126 Q142 64 148 80 L156 96 Q160 106 148 106 H72 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Kính chắn gió sáng -->
+            <path d="M79 68 H122 Q132 68 138 82 H79 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+            <!-- Vô lăng & tay lái -->
+            <line x1="126" y1="84" x2="134" y2="75" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="135" cy="74" rx="3" ry="6" transform="rotate(-25 135 74)" fill="none" stroke="#0F172A" stroke-width="2.5"/>
+            <!-- Hello Kitty ngồi lái xe -->
+            <g transform="translate(0, 2)">
+              <!-- Tai mèo -->
+              <path d="M88 46 L82 26 L100 37 Z" fill="#FFFFFF" stroke="#4A2535" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M124 46 L130 26 L112 37 Z" fill="#FFFFFF" stroke="#4A2535" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Đầu Hello Kitty -->
+              <ellipse cx="106" cy="56" rx="25" ry="20" fill="#FFFFFF" stroke="#4A2535" stroke-width="3"/>
+              <!-- Râu mèo -->
+              <line x1="76" y1="53" x2="85" y2="55" stroke="#4A2535" stroke-width="2" stroke-linecap="round"/>
+              <line x1="75" y1="59" x2="84" y2="59" stroke="#4A2535" stroke-width="2" stroke-linecap="round"/>
+              <line x1="127" y1="55" x2="136" y2="53" stroke="#4A2535" stroke-width="2" stroke-linecap="round"/>
+              <line x1="128" y1="59" x2="137" y2="59" stroke="#4A2535" stroke-width="2" stroke-linecap="round"/>
+              <!-- Mắt, má hồng & mũi vàng -->
+              <ellipse cx="96" cy="56" rx="2.6" ry="3.4" fill="#4A2535"/>
+              <ellipse cx="116" cy="56" rx="2.6" ry="3.4" fill="#4A2535"/>
+              <ellipse cx="90" cy="61" rx="4" ry="2.2" fill="#FFB6C1" opacity="0.8"/>
+              <ellipse cx="122" cy="61" rx="4" ry="2.2" fill="#FFB6C1" opacity="0.8"/>
+              <ellipse cx="106" cy="60" rx="3.5" ry="2.4" fill="#FFD54F" stroke="#4A2535" stroke-width="1.6"/>
+              <!-- Nơ hồng đỏ đặc trưng -->
+              <g transform="translate(116, 35) rotate(18)">
+                <ellipse cx="-8" cy="0" rx="7.5" ry="5.5" fill="#FF2E7E" stroke="#4A2535" stroke-width="2.2"/>
+                <ellipse cx="8" cy="0" rx="7.5" ry="5.5" fill="#FF2E7E" stroke="#4A2535" stroke-width="2.2"/>
+                <circle cx="0" cy="0" r="4.2" fill="#E91E63" stroke="#4A2535" stroke-width="2.2"/>
+              </g>
+              <!-- Bàn tay cầm vô lăng -->
+              <circle cx="126" cy="76" r="4.5" fill="#FFFFFF" stroke="#4A2535" stroke-width="2.2"/>
+            </g>
+            <!-- Đèn xe & cản trước -->
+            <ellipse cx="152" cy="91" rx="5.5" ry="6.5" fill="#FEF08A" stroke="#0284C7" stroke-width="2.5"/>
+            <rect x="148" y="100" width="12" height="5" rx="2.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <!-- Bánh xe -->
+            <circle cx="46" cy="108" r="15" fill="#334155" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="46" cy="108" r="6.5" fill="#E2E8F0"/>
+            <circle cx="46" cy="108" r="2.5" fill="#38BDF8"/>
+            <circle cx="126" cy="108" r="15" fill="#334155" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="126" cy="108" r="6.5" fill="#E2E8F0"/>
+            <circle cx="126" cy="108" r="2.5" fill="#38BDF8"/>
+          </svg>
+        </div>
+
+        <h1 class="text-2xl font-extrabold text-kitty-deep tracking-tight">Kitty Vận Tải</h1>
+        <p class="text-xs font-semibold text-sky-600 mt-1">Hệ thống Điều Phối & Báo Cáo Thông Minh 2023–2027</p>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)" class="mt-5 space-y-3.5 text-left">
+          <div>
+            <label class="block text-xs font-bold text-kitty-text mb-1">Tên đăng nhập</label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-3.5 top-3 text-sky-400 text-xs"></i>
+              <input id="login-username" type="text" required autocomplete="username" placeholder="Nhập tài khoản..."
+                class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-sky-200 bg-sky-50/50 focus:bg-white focus:border-kitty-pink focus:outline-none text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-kitty-text mb-1">Mật khẩu</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-3 text-sky-400 text-xs"></i>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu..."
+                class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-sky-200 bg-sky-50/50 focus:bg-white focus:border-kitty-pink focus:outline-none text-sm font-semibold" />
+              <button type="button" onclick="toggleLoginPass()" class="absolute right-3 top-2.5 text-sky-400 hover:text-sky-600 text-xs">
+                <i id="login-eye-icon" class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-0.5">
+            <label class="flex items-center gap-2 font-bold text-kitty-text cursor-pointer select-none">
+              <input id="login-remember" type="checkbox" checked class="w-4 h-4 accent-sky-600 rounded" />
+              Ghi nhớ & tự động đăng nhập
+            </label>
+            <span class="text-sky-500 font-semibold"><i class="fa-solid fa-shield-halved mr-1"></i>Bảo mật</span>
+          </div>
+
+          <button type="submit" class="kitty-btn w-full py-3 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> ĐĂNG NHẬP HỆ THỐNG
+          </button>
+        </form>
+
+        <!-- Demo Accounts Quick-Fill Box -->
+        <div class="mt-6 p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200 text-left">
+          <div class="text-xs font-extrabold text-kitty-deep mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-sparkles"></i> Tài khoản dùng thử nhanh (Nhấn để điền):
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <button type="button" onclick="quickFillLogin('admin', 'kitty2026')"
+              class="w-full flex items-center justify-between p-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-100 transition">
+              <span><b class="text-kitty-deep">👑 Quản trị viên (10/10):</b> Mỹ Tú</span>
+              <code class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-lg font-bold">admin / kitty2026</code>
+            </button>
+            <button type="button" onclick="quickFillLogin('yennhi', 'nhi2026')"
+              class="w-full flex items-center justify-between p-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-100 transition">
+              <span><b class="text-sky-600">🎧 Tổng đài (7/10):</b> Yến Nhi</span>
+              <code class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-lg font-bold">yennhi / nhi2026</code>
+            </button>
+            <button type="button" onclick="quickFillLogin('thuylinh', 'linh2026')"
+              class="w-full flex items-center justify-between p-2 rounded-xl bg-white hover:bg-sky-100 border border-sky-100 transition">
+              <span><b class="text-sky-600">🎧 Tổng đài (7/10):</b> Thúy Linh</span>
+              <code class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-lg font-bold">thuylinh / linh2026</code>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION (LEFT SIDEBAR LAYOUT) ==================== -->
+  <div id="app-screen" class="hidden min-h-screen flex bg-kitty-bg">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-sky-950/40 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside id="left-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-white/95 backdrop-blur-md border-r-2 border-sky-200 shadow-kitty flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <!-- Brand Logo -->
+      <div class="p-4 border-b border-sky-100 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-12 h-10 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-center justify-center p-0.5 shadow-sm shrink-0">
+            <svg viewBox="0 0 180 140" class="w-full h-full">
+              <rect x="16" y="54" width="60" height="52" rx="11" fill="#38BDF8" stroke="#0284C7" stroke-width="4.5"/>
+              <path d="M72 64 H126 Q142 64 148 80 L156 96 Q160 106 148 106 H72 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M79 68 H122 Q132 68 138 82 H79 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+              <path d="M88 46 L82 26 L100 37 Z" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>
+              <path d="M124 46 L130 26 L112 37 Z" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>
+              <ellipse cx="106" cy="56" rx="25" ry="20" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>
+              <circle cx="96" cy="56" r="3" fill="#1E293B"/>
+              <circle cx="116" cy="56" r="3" fill="#1E293B"/>
+              <ellipse cx="106" cy="60" rx="3.8" ry="2.6" fill="#FFD54F" stroke="#1E293B" stroke-width="1.8"/>
+              <g transform="translate(116, 35) rotate(18)">
+                <ellipse cx="-8" cy="0" rx="8" ry="6" fill="#FF2E7E" stroke="#1E293B" stroke-width="2.5"/>
+                <ellipse cx="8" cy="0" rx="8" ry="6" fill="#FF2E7E" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="4.5" fill="#E91E63" stroke="#1E293B" stroke-width="2.5"/>
+              </g>
+              <ellipse cx="152" cy="91" rx="5.5" ry="6.5" fill="#FEF08A" stroke="#0284C7" stroke-width="2.5"/>
+              <circle cx="46" cy="108" r="15" fill="#334155" stroke="#0F172A" stroke-width="3.5"/>
+              <circle cx="46" cy="108" r="6" fill="#E2E8F0"/>
+              <circle cx="126" cy="108" r="15" fill="#334155" stroke="#0F172A" stroke-width="3.5"/>
+              <circle cx="126" cy="108" r="6" fill="#E2E8F0"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-kitty-deep text-base leading-tight">Kitty Vận Tải</div>
+            <span id="sync-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200 inline-block mt-0.5">
+              <i class="fa-solid fa-cloud-check mr-0.5"></i>Sẵn sàng
+            </span>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden w-8 h-8 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Vertical Menu Tabs -->
+      <nav id="main-tabs" class="flex-1 p-3 space-y-1.5 overflow-y-auto">
+        <div class="px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Danh mục quản lý</div>
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 transition flex items-center gap-2.5 text-left">
+          <i class="fa-solid fa-chart-pie w-4 text-center"></i> Tổng Quan
+        </button>
+        <button data-tab="fuel" onclick="switchTab('fuel')" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 transition flex items-center gap-2.5 text-left">
+          <i class="fa-solid fa-gas-pump w-4 text-center"></i> Công Nợ Dầu
+        </button>
+        <button data-tab="goods" onclick="switchTab('goods')" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 transition flex items-center gap-2.5 text-left">
+          <i class="fa-solid fa-boxes-stacked w-4 text-center"></i> Hàng Hóa (SG↔TA)
+        </button>
+        <button data-tab="truck" onclick="switchTab('truck')" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 transition flex items-center gap-2.5 text-left">
+          <i class="fa-solid fa-truck-fast w-4 text-center"></i> Báo Cáo Xe Tải
+        </button>
+        <button data-tab="services" onclick="switchTab('services')" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 transition flex items-center gap-2.5 text-left">
+          <i class="fa-solid fa-ticket w-4 text-center"></i> Bún Đậu & Vé Tháng
+        </button>
+        <button data-tab="attendance" onclick="switchTab('attendance')" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 transition flex items-center gap-2.5 text-left">
+          <i class="fa-solid fa-clock w-4 text-center"></i> Chấm Công & Tăng Ca
+        </button>
+
+        <div class="px-3 pt-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Hệ thống & Đồng bộ</div>
+        <button data-tab="sync" onclick="switchTab('sync')" class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 transition flex items-center gap-2.5 text-left">
+          <i class="fa-solid fa-cloud-arrow-up w-4 text-center"></i> Nhập File & Sheets
+        </button>
+        <button id="admin-tab-btn" data-tab="admin" onclick="switchTab('admin')" class="hidden tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 transition flex items-center gap-2.5 text-left">
+          <i class="fa-solid fa-crown text-amber-500 w-4 text-center"></i> Quản Trị (10/10)
+        </button>
+      </nav>
+
+      <!-- User Profile Footer inside Sidebar -->
+      <div class="p-3 border-t border-sky-100 bg-sky-50/60">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div id="nav-user-name" class="text-xs font-extrabold text-kitty-text truncate"></div>
+            <div id="nav-user-role" class="text-[10px] font-bold px-2 py-0.5 rounded-full inline-block mt-0.5"></div>
+          </div>
+          <button onclick="handleLogout()" title="Đăng xuất"
+            class="w-9 h-9 rounded-xl bg-white hover:bg-sky-100 text-kitty-deep border border-sky-200 flex items-center justify-center shrink-0 transition">
+            <i class="fa-solid fa-right-from-bracket text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+      <!-- COMPACT TOP BAR (FILTERS & SEARCH) -->
+      <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-sky-200 shadow-kitty-sm">
+        <div class="px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleSidebar(true)" class="lg:hidden px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-kitty-deep border border-sky-200 text-xs font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-bars"></i> Menu
+          </button>
+
+          <!-- Global Year, Month & Search Controls -->
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <div class="flex items-center bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-1.5 gap-1.5">
+              <i class="fa-regular fa-calendar text-sky-500 text-xs"></i>
+              <select id="global-year" onchange="onGlobalFilterChange()" class="bg-transparent font-extrabold text-xs sm:text-sm text-kitty-deep focus:outline-none cursor-pointer">
+                <option value="2023">Năm 2023</option>
+                <option value="2026" selected>Năm 2026</option>
+                <option value="2027">Năm 2027</option>
+              </select>
+            </div>
+
+            <div class="flex items-center bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-1.5 gap-1.5">
+              <i class="fa-solid fa-filter text-sky-500 text-xs"></i>
+              <select id="global-month" onchange="onGlobalFilterChange()" class="bg-transparent font-extrabold text-xs sm:text-sm text-kitty-deep focus:outline-none cursor-pointer">
+                <option value="0">Cả năm (12 tháng)</option>
+                <option value="1" selected>Tháng 01</option>
+                <option value="2">Tháng 02</option>
+                <option value="3">Tháng 03</option>
+                <option value="4">Tháng 04</option>
+                <option value="5">Tháng 05</option>
+                <option value="6">Tháng 06</option>
+                <option value="7">Tháng 07</option>
+                <option value="8">Tháng 08</option>
+                <option value="9">Tháng 09</option>
+                <option value="10">Tháng 10</option>
+                <option value="11">Tháng 11</option>
+                <option value="12">Tháng 12</option>
+              </select>
+            </div>
+
+            <div class="relative flex-1 min-w-[180px] max-w-xl">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-sky-400 text-xs"></i>
+              <input id="global-search" type="text" oninput="onGlobalSearch(this.value)"
+                placeholder="Tìm khách, SĐT, biển số, nhân viên..."
+                class="w-full pl-8 pr-8 py-1.5 rounded-xl border border-sky-200 bg-sky-50/60 focus:bg-white focus:border-kitty-pink focus:outline-none text-xs sm:text-sm font-semibold" />
+              <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-2 text-sky-400 hover:text-sky-600 text-xs">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- GLOBAL SEARCH RESULTS BANNER -->
+      <div id="global-search-panel" class="hidden w-full px-3 sm:px-5 pt-4">
+        <div class="kitty-card p-4 border-2 border-kitty-pink bg-sky-50/70">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-kitty-deep text-sm flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i> Kết quả tìm kiếm toàn hệ thống cho: <span id="search-keyword-label" class="underline"></span>
+            </h3>
+            <button onclick="clearGlobalSearch()" class="text-xs font-bold text-sky-600 hover:underline">Đóng tìm kiếm</button>
+          </div>
+          <div id="global-search-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- LOCKED MONTH WARNING BANNER -->
+      <div id="locked-banner" class="hidden w-full px-3 sm:px-5 pt-3">
+        <div class="bg-amber-50 border border-amber-300 text-amber-800 rounded-xl px-4 py-2 text-xs font-bold flex items-center justify-between">
+          <span><i class="fa-solid fa-lock mr-1.5"></i>Kỳ báo cáo này đang được Quản trị viên KHÓA chỉnh sửa.</span>
+          <button id="unlock-quick-btn" onclick="toggleLockCurrentMonth()" class="hidden underline text-amber-900">Mở khóa ngay</button>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT AREA -->
+      <main id="main-content" class="flex-1 w-full px-3 sm:px-5 py-5 space-y-5">
+        <!-- Dynamic Tab Content Rendered Here -->
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="py-4 text-center text-xs font-semibold text-sky-500 border-t border-sky-100 bg-white/70">
+        🚙 Hello Kitty Vận Tải & Điều Phối Pro • Dữ liệu chuẩn VNĐ (2023 – 2026 – 2027) • Thiết kế dành riêng cho Team
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE & APP SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__fb = { db: null, auth: null, appId: 'default-app-id', ready: false };
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        window.__fb = { db, auth, appId, ready: true, doc, setDoc, onSnapshot };
+        const badge = document.getElementById('sync-badge');
+        if (badge) badge.innerHTML = '<i class="fa-solid fa-cloud-check mr-0.5"></i>Cloud Sync';
+
+        // Listen for real-time updates
+        const stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'kitty_transport', 'main_state');
+        onSnapshot(stateDocRef, (snap) => {
+          if (snap.exists() && window.applyCloudState) {
+            window.applyCloudState(snap.data());
+          }
+        }, (err) => {
+          console.warn('Firestore snapshot error:', err);
+        });
+      } catch (e) {
+        console.warn('Firebase offline mode:', e);
+      }
+    }
+    initFirebase();
+  </script>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, HELPERS & FORMATTERS
+    // =========================================================================
+    const STORAGE_KEY = 'kitty_transport_state_v3';
+    const AUTH_KEY = 'kitty_transport_auth_v3';
+
+    let CURRENT_USER = null;
+    let ACTIVE_TAB = 'dashboard';
+    let GOODS_SUBTAB = 'SG_TA';
+    let SERVICES_SUBTAB = 'TICKET';
+    let ACTIVE_CHARTS = [];
+
+    function fmtVND(n) {
+      const num = Number(n) || 0;
+      return num.toLocaleString('vi-VN') + ' đ';
+    }
+    function fmtNum(n, dec = 0) {
+      const num = Number(n) || 0;
+      return num.toLocaleString('vi-VN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function uid() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function getSelectedYear() { return Number(document.getElementById('global-year')?.value || 2026); }
+    function getSelectedMonth() { return Number(document.getElementById('global-month')?.value ?? 1); }
+    function isAdmin() { return CURRENT_USER && CURRENT_USER.role === 'admin'; }
+    function isMonthLocked(y, m) {
+      if (!m) return false;
+      return (STATE.lockedMonths || []).includes(`${y}-${String(m).padStart(2, '0')}`);
+    }
+    function canEditCurrentPeriod() {
+      if (!CURRENT_USER) return false;
+      if (isAdmin()) return true;
+      return !isMonthLocked(getSelectedYear(), getSelectedMonth());
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-50 border-emerald-300 text-emerald-800',
+        error: 'bg-rose-50 border-rose-300 text-rose-800',
+        info: 'bg-sky-50 border-sky-300 text-sky-800',
+        warn: 'bg-amber-50 border-amber-300 text-amber-800'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-500',
+        error: 'fa-circle-exclamation text-rose-500',
+        info: 'fa-circle-info text-sky-500',
+        warn: 'fa-triangle-exclamation text-amber-500'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-2 shadow-lg text-xs font-bold transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span class="flex-1">${esc(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    function openModal(title, bodyHtml, footerHtml = '') {
+      document.getElementById('modal-title').innerHTML = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml ||
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-100 text-pink-700 font-bold text-xs">Đóng</button>`;
+      const m = document.getElementById('custom-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal() {
+      const m = document.getElementById('custom-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function confirmAction(title, message, onConfirm) {
+      openModal(
+        `<i class="fa-solid fa-triangle-exclamation text-amber-500"></i> ${esc(title)}`,
+        `<p class="text-sm font-semibold text-kitty-text">${esc(message)}</p>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 font-bold text-xs">Hủy</button>
+         <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs">Xác nhận</button>`
+      );
+      document.getElementById('modal-confirm-btn').onclick = () => { closeModal(); onConfirm(); };
+    }
+
+    // =========================================================================
+    // 2. SEED DATA (CHÍNH XÁC THEO TÀI LIỆU NGUỒN 2023, 2026 + HỖ TRỢ 2027)
+    // =========================================================================
+    function buildSeedFuel2026Jan() {
+      // Toàn bộ 107 lượt đổ thực tế tháng 01/2026: 4.407,887 lít | 79.463.570 đ
+      const raw = [
+        // TIỀN MẶT - 60B-046.00 (14 lượt, 619.060 L, 11.150.000 đ)
+        ['12/01/2026','60B-046.00','DO 0,01%S',56.625,17660,1000000,'Tiền mặt','NHI TT'],
+        ['13/01/2026','60B-046.00','DO 0,01%S',45.300,17660,800000,'Tiền mặt','NHI TT'],
+        ['16/01/2026','60B-046.00','DO 0,01%S',58.165,17880,1040000,'Tiền mặt','NHI TT'],
+        ['18/01/2026','60B-046.00','DO 0,01%S',55.927,17880,1000000,'Tiền mặt','NHI TT'],
+        ['19/01/2026','60B-046.00','DO 0,01%S',53.130,17880,950000,'Tiền mặt','T.LINH TT'],
+        ['21/01/2026','60B-046.00','DO 0,01%S',39.147,17880,700000,'Tiền mặt','T.LINH TT'],
+        ['22/01/2026','60B-046.00','DO 0,01%S',39.147,17880,700000,'Tiền mặt','NHI TT'],
+        ['23/01/2026','60B-046.00','DO 0,01%S',41.207,18200,750000,'Tiền mặt','T.LINH TT'],
+        ['24/01/2026','60B-046.00','DO 0,01%S',22.525,18200,410000,'Tiền mặt','NHI TT'],
+        ['25/01/2026','60B-046.00','DO 0,01%S',41.207,18200,750000,'Tiền mặt','NHI TT'],
+        ['26/01/2026','60B-046.00','DO 0,01%S',54.945,18200,1000000,'Tiền mặt','NHI TT'],
+        ['28/01/2026','60B-046.00','DO 0,01%S',38.460,18200,700000,'Tiền mặt','T.LINH TT'],
+        ['29/01/2026','60B-046.00','DO 0,01%S',38.460,18200,700000,'Tiền mặt','NHI TT'],
+        ['31/01/2026','60B-046.00','DO 0,01%S',34.815,18670,650000,'Tiền mặt',''],
+        // TIỀN MẶT - 60H-036.95 (5 lượt, 329 L, 5.945.000 đ)
+        ['13/01/2026','60H-036.95','DO 0,01%S',65,17660,1150000,'Tiền mặt','T.LINH TT'],
+        ['17/01/2026','60H-036.95','DO 0,01%S',67,17880,1200000,'Tiền mặt','NHI TT'],
+        ['22/01/2026','60H-036.95','DO 0,01%S',67,17880,1200000,'Tiền mặt','NHI TT'],
+        ['27/01/2026','60H-036.95','DO 0,01%S',66,18200,1200000,'Tiền mặt','T.LINH TT'],
+        ['31/01/2026','60H-036.95','DO 0,01%S',64,18670,1195000,'Tiền mặt',''],
+        // TIỀN MẶT - 61B-02975 (17 lượt, 573.937 L, 10.348.000 đ)
+        ['12/01/2026','61B-02975','DO 0,01%S',33,17660,600000,'Tiền mặt','NHI TT'],
+        ['13/01/2026','61B-02975','DO 0,01%S',22.650,17660,400000,'Tiền mặt','NHI TT'],
+        ['14/01/2026','61B-02975','DO 0,01%S',39.637,17660,700000,'Tiền mặt','T.LINH TT'],
+        ['15/01/2026','61B-02975','DO 0,01%S',20.385,17660,360000,'Tiền mặt','NHI TT'],
+        ['17/01/2026','61B-02975','DO 0,01%S',61.520,17880,1100000,'Tiền mặt','NHI TT'],
+        ['18/01/2026','61B-02975','DO 0,01%S',21.252,17880,380000,'Tiền mặt','NHI TT'],
+        ['19/01/2026','61B-02975','DO 0,01%S',39.147,17880,700000,'Tiền mặt','T.LINH TT'],
+        ['20/01/2026','61B-02975','DO 0,01%S',18.455,17880,330000,'Tiền mặt','NHI TT'],
+        ['21/01/2026','61B-02975','DO 0,01%S',58.722,17880,1050000,'Tiền mặt','T.LINH TT'],
+        ['23/01/2026','61B-02975','DO 0,01%S',38.460,18200,700000,'Tiền mặt','T.LINH TT'],
+        ['24/01/2026','61B-02975','DO 0,01%S',24.725,18200,450000,'Tiền mặt','NHI TT'],
+        ['25/01/2026','61B-02975','DO 0,01%S',43.955,18200,800000,'Tiền mặt','NHI TT'],
+        ['26/01/2026','61B-02975','DO 0,01%S',18.000,18200,328000,'Tiền mặt','NHI TT'],
+        ['27/01/2026','61B-02975','DO 0,01%S',40.107,18200,730000,'Tiền mặt','T.LINH TT'],
+        ['28/01/2026','61B-02975','DO 0,01%S',27.472,18200,500000,'Tiền mặt','T.LINH TT'],
+        ['29/01/2026','61B-02975','DO 0,01%S',43.955,18200,800000,'Tiền mặt','NHI TT'],
+        ['30/01/2026','61B-02975','DO 0,01%S',22.495,18670,420000,'Tiền mặt','NHI TT'],
+        // TIỀN MẶT - 60H-134.03 (11 lượt, 538.372 L, 9.670.000 đ)
+        ['12/01/2026','60H-134.03','DO 0,01%S',50.962,17660,900000,'Tiền mặt','NHI TT'],
+        ['14/01/2026','60H-134.03','DO 0,01%S',62.287,17660,1100000,'Tiền mặt','T.LINH TT'],
+        ['16/01/2026','60H-134.03','DO 0,01%S',55.927,17880,1000000,'Tiền mặt','NHI TT'],
+        ['18/01/2026','60H-134.03','DO 0,01%S',54.250,17880,970000,'Tiền mặt','NHI TT'],
+        ['20/01/2026','60H-134.03','DO 0,01%S',67.112,17880,1200000,'Tiền mặt','NHI TT'],
+        ['22/01/2026','60H-134.03','DO 0,01%S',33.555,17880,600000,'Tiền mặt','NHI TT'],
+        ['23/01/2026','60H-134.03','DO 0,01%S',32.965,18200,600000,'Tiền mặt','T.LINH TT'],
+        ['25/01/2026','60H-134.03','DO 0,01%S',49.450,18200,900000,'Tiền mặt','NHI TT'],
+        ['27/01/2026','60H-134.03','DO 0,01%S',46.702,18200,850000,'Tiền mặt','T.LINH TT'],
+        ['28/01/2026','60H-134.03','DO 0,01%S',35.712,18200,650000,'Tiền mặt','T.LINH TT'],
+        ['29/01/2026','60H-134.03','DO 0,01%S',49.450,18200,900000,'Tiền mặt','NHI TT'],
+        // TIỀN MẶT - 60A-24791 (6 lượt, 203.518 L, 3.800.000 đ)
+        ['12/01/2026','60A-24791','XĂNG 95',32.327,18560,600000,'Tiền mặt','NHI TT'],
+        ['16/01/2026','60A-24791','XĂNG 95',32.067,18710,600000,'Tiền mặt','NHI TT'],
+        ['19/01/2026','60A-24791','XĂNG 95',37.142,18710,700000,'Tiền mặt','T.LINH TT'],
+        ['23/01/2026','60A-24791','XĂNG 95',37.572,18630,700000,'Tiền mặt','T.LINH TT'],
+        ['26/01/2026','60A-24791','XĂNG 95',32.205,18630,600000,'Tiền mặt','NHI TT'],
+        ['28/01/2026','60A-24791','XĂNG 95',32.205,18630,600000,'Tiền mặt','T.LINH TT'],
+        // CHUYỂN KHOẢN - 60B-04569 (16 lượt, 749 L, 13.430.780 đ)
+        ['02/01/2026','60B-04569','DO 0,01%S',49,17850,874650,'Chuyển khoản',''],
+        ['03/01/2026','60B-04569','DO 0,01%S',39,17850,696150,'Chuyển khoản',''],
+        ['05/01/2026','60B-04569','DO 0,01%S',48,17850,856800,'Chuyển khoản',''],
+        ['07/01/2026','60B-04569','DO 0,01%S',53,17850,946050,'Chuyển khoản',''],
+        ['09/01/2026','60B-04569','DO 0,01%S',30,17660,529800,'Chuyển khoản',''],
+        ['11/01/2026','60B-04569','DO 0,01%S',48,17660,847680,'Chuyển khoản',''],
+        ['12/01/2026','60B-04569','DO 0,01%S',49,17660,865340,'Chuyển khoản',''],
+        ['15/01/2026','60B-04569','DO 0,01%S',58,17660,1024280,'Chuyển khoản',''],
+        ['17/01/2026','60B-04569','DO 0,01%S',51,17880,911880,'Chuyển khoản',''],
+        ['20/01/2026','60B-04569','DO 0,01%S',64,17880,1144320,'Chuyển khoản',''],
+        ['21/01/2026','60B-04569','DO 0,01%S',31,17880,554280,'Chuyển khoản',''],
+        ['22/01/2026','60B-04569','DO 0,01%S',47,17880,840360,'Chuyển khoản',''],
+        ['24/01/2026','60B-04569','DO 0,01%S',38,18200,691600,'Chuyển khoản',''],
+        ['25/01/2026','60B-04569','DO 0,01%S',37,18200,673400,'Chuyển khoản',''],
+        ['27/01/2026','60B-04569','DO 0,01%S',50,18200,910000,'Chuyển khoản',''],
+        ['30/01/2026','60B-04569','DO 0,01%S',57,18670,1064190,'Chuyển khoản',''],
+        // CHUYỂN KHOẢN - 60B-04575 (11 lượt, 594 L, 10.646.290 đ)
+        ['03/01/2026','60B-04575','DO 0,01%S',59,17850,1053150,'Chuyển khoản',''],
+        ['06/01/2026','60B-04575','DO 0,01%S',64,17850,1142400,'Chuyển khoản',''],
+        ['08/01/2026','60B-04575','DO 0,01%S',46,17850,821100,'Chuyển khoản',''],
+        ['10/01/2026','60B-04575','DO 0,01%S',44,17660,777040,'Chuyển khoản',''],
+        ['12/01/2026','60B-04575','DO 0,01%S',60,17660,1059600,'Chuyển khoản',''],
+        ['15/01/2026','60B-04575','DO 0,01%S',59,17880,1054920,'Chuyển khoản',''],
+        ['17/01/2026','60B-04575','DO 0,05S-II',50,17280,864000,'Chuyển khoản',''],
+        ['20/01/2026','60B-04575','DO 0,01%S',45,17880,804600,'Chuyển khoản',''],
+        ['23/01/2026','60B-04575','DO 0,01%S',55,18200,1001000,'Chuyển khoản',''],
+        ['26/01/2026','60B-04575','DO 0,01%S',48,18200,873600,'Chuyển khoản',''],
+        ['30/01/2026','60B-04575','DO 0,01%S',64,18670,1194880,'Chuyển khoản',''],
+        // CHUYỂN KHOẢN - 60H-13320 (25 lượt, 750 L, 13.461.740 đ)
+        ['01/01/2026','60H-13320','DO 0,01%S',43,17850,767550,'Chuyển khoản',''],
+        ['02/01/2026','60H-13320','DO 0,01%S',25,17850,446250,'Chuyển khoản',''],
+        ['03/01/2026','60H-13320','DO 0,01%S',17,17850,303450,'Chuyển khoản',''],
+        ['05/01/2026','60H-13320','DO 0,01%S',45,17850,803250,'Chuyển khoản',''],
+        ['06/01/2026','60H-13320','DO 0,01%S',38,17850,678300,'Chuyển khoản',''],
+        ['07/01/2026','60H-13320','DO 0,01%S',9,17850,160650,'Chuyển khoản',''],
+        ['08/01/2026','60H-13320','DO 0,01%S',28,17850,499800,'Chuyển khoản',''],
+        ['09/01/2026','60H-13320','DO 0,01%S',43,17660,759380,'Chuyển khoản',''],
+        ['11/01/2026','60H-13320','DO 0,01%S',26,17660,459160,'Chuyển khoản',''],
+        ['12/01/2026','60H-13320','DO 0,01%S',28,17660,494480,'Chuyển khoản',''],
+        ['13/01/2026','60H-13320','DO 0,01%S',15,17660,264900,'Chuyển khoản',''],
+        ['14/01/2026','60H-13320','DO 0,01%S',31,17660,547460,'Chuyển khoản',''],
+        ['15/01/2026','60H-13320','DO 0,01%S',48,17660,847680,'Chuyển khoản',''],
+        ['17/01/2026','60H-13320','DO 0,01%S',30,17880,536400,'Chuyển khoản',''],
+        ['18/01/2026','60H-13320','DO 0,01%S',17,17880,303960,'Chuyển khoản',''],
+        ['19/01/2026','60H-13320','DO 0,01%S',30,17880,536400,'Chuyển khoản',''],
+        ['20/01/2026','60H-13320','DO 0,01%S',25,17880,447000,'Chuyển khoản',''],
+        ['23/01/2026','60H-13320','DO 0,01%S',56,18200,1019200,'Chuyển khoản',''],
+        ['24/01/2026','60H-13320','DO 0,01%S',31,18200,564200,'Chuyển khoản',''],
+        ['25/01/2026','60H-13320','DO 0,01%S',12,18200,218400,'Chuyển khoản',''],
+        ['26/01/2026','60H-13320','DO 0,01%S',36,18200,655200,'Chuyển khoản',''],
+        ['27/01/2026','60H-13320','DO 0,01%S',32,18200,582400,'Chuyển khoản',''],
+        ['28/01/2026','60H-13320','DO 0,01%S',44,18200,800800,'Chuyển khoản',''],
+        ['30/01/2026','60H-13320','DO 0,01%S',28,18670,522760,'Chuyển khoản',''],
+        ['31/01/2026','60H-13320','DO 0,01%S',13,18670,242710,'Chuyển khoản',''],
+        // CHUYỂN KHOẢN - 60A-84406 (2 lượt, 51 L, 1.011.760 đ)
+        ['14/01/2026','60A-84406','XĂNG 95',20,18560,371200,'Chuyển khoản',''],
+        ['29/01/2026','60A-84406','XĂNG 95',31,18840,640560,'Chuyển khoản','']
+      ];
+      return raw.map((r, i) => ({
+        id: 'oil_' + (i + 1),
+        year: 2026, month: 1, date: r[0], plate: r[1], fuelType: r[2],
+        liters: r[3], unitPrice: r[4], amount: r[5], payment: r[6], note: r[7]
+      }));
+    }
+
+    function buildSeedGoods2026() {
+      const items = [
+        // HÀNG SÀI GÒN -> TRỊ AN (Mẫu chi tiết ngày 02/01/2026 + tổng hợp chuẩn 12 tháng 2026)
+        { id:'g_sg_1', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'TRÍ CÔNG', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 THÙNG XỐP', weight:'', note:'' },
+        { id:'g_sg_2', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'BÌNH GARA', phone:'', totalCollect:90000, discount:'', surcharge:'', unitPrice:90000, desc:'1 THÙNG HÀNG', weight:'9KG, 212CM', note:'' },
+        { id:'g_sg_3', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'GARA THUẬN', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 BỊCH HÀNG', weight:'', note:'' },
+        { id:'g_sg_4', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'ANH PHONG', phone:'', totalCollect:60000, discount:'', surcharge:'', unitPrice:60000, desc:'1 BỊCH HÀNG', weight:'23KG', note:'' },
+        { id:'g_sg_5', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'TÂM', phone:'0342661847', totalCollect:140000, discount:'', surcharge:'', unitPrice:140000, desc:'MẶT BÀN', weight:'35KG, 198CM', note:'VỀ VP - CP (140k)' },
+        { id:'g_sg_6', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'CÔ TRANG 379', phone:'', totalCollect:50000, discount:'', surcharge:'', unitPrice:50000, desc:'1 HỘP HÀNG', weight:'', note:'' },
+        { id:'g_sg_7', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'THUỲ TRÂM', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 HỘP HÀNG', weight:'', note:'' },
+        { id:'g_sg_8', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'ĐẠI - CX ÔNG ĐỐNG', phone:'', totalCollect:180000, discount:'Ưu đãi 5 kiện -10k/kiện', surcharge:'', unitPrice:50000, desc:'5 THÙNG SƠN (3x20L, 2x5L)', weight:'20L/5L', note:'' },
+        { id:'g_sg_9', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'GƯỜNG - ẤP 1', phone:'', totalCollect:450000, discount:'', surcharge:'', unitPrice:450000, desc:'1 CÁI GIƯỜNG', weight:'', note:'' },
+        { id:'g_sg_10', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'HỢP VĨNH TÂN', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 CỤC HÀNG', weight:'', note:'' },
+        { id:'g_sg_11', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'NHI NGÃ TƯ BV', phone:'', totalCollect:60000, discount:'', surcharge:'', unitPrice:60000, desc:'1 THÙNG HÀNG', weight:'24KG', note:'' },
+        { id:'g_sg_12', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'C.11', customer:'MỸ CHÂU SÔNG MÂY', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 THÙNG HÀNG', weight:'5KG', note:'' },
+        { id:'g_sg_13', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'H XANH', customer:'THU VĨNH AN', phone:'0325109615', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 BALO', weight:'', note:'' },
+        { id:'g_sg_14', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'H XANH', customer:'HOÀNG TRUNG - ÊM CHILL', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 BỊCH ĐỒ', weight:'', note:'' },
+        { id:'g_sg_15', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'S LINH', customer:'TRƯỜNG VĨNH TÂN', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 KIỆN HÀNG', weight:'', note:'' },
+        { id:'g_sg_16', route:'SG_TA', year:2026, month:1, date:'02/01/2026', pickup:'TÂN VẠN', customer:'HÙNG', phone:'0906106199', totalCollect:250000, discount:'', surcharge:'', unitPrice:125000, desc:'2 BAO HÀNG (40KG + 60KG)', weight:'100KG', note:'VỀ VP - CP (250k)' },
+        // Phần còn lại của T1/2026 SG->TA (Tổng 37.220.000 đ + VP-CP 3.030.000 đ = 40.250.000 đ, đã trừ 1.600.000 đ ở trên)
+        { id:'g_sg_m1_rest', route:'SG_TA', year:2026, month:1, date:'31/01/2026', pickup:'TỔNG HỢP T1', customer:'Các đơn hàng ngày 03–31/01 (525 kiện)', phone:'', totalCollect:38650000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng hợp chính xác từ file Excel T1/2026 (Thu 37,22tr + VP-CP 3,03tr)', weight:'', note:'Đã đối soát Excel' },
+        // Các tháng 2–12/2026 SG->TA (Đúng 100% số liệu 12 sheet Excel)
+        { id:'g_sg_m2', route:'SG_TA', year:2026, month:2, date:'28/02/2026', pickup:'TỔNG HỢP T2', customer:'Tổng đơn hàng SG → TA Tháng 02 (411 kiện)', phone:'', totalCollect:21650000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 19.240.000 đ + VP-CP 2.410.000 đ', weight:'', note:'Nguồn Excel Sheet T2' },
+        { id:'g_sg_m3', route:'SG_TA', year:2026, month:3, date:'31/03/2026', pickup:'TỔNG HỢP T3', customer:'Tổng đơn hàng SG → TA Tháng 03 (306 kiện)', phone:'', totalCollect:20930000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 17.790.000 đ + VP-CP 3.140.000 đ', weight:'', note:'Nguồn Excel Sheet T3' },
+        { id:'g_sg_m4', route:'SG_TA', year:2026, month:4, date:'30/04/2026', pickup:'TỔNG HỢP T4', customer:'Tổng đơn hàng SG → TA Tháng 04 (366 kiện)', phone:'', totalCollect:20820000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 20.820.000 đ', weight:'', note:'Nguồn Excel Sheet T4' },
+        { id:'g_sg_m5', route:'SG_TA', year:2026, month:5, date:'31/05/2026', pickup:'TỔNG HỢP T5', customer:'Tổng đơn hàng SG → TA Tháng 05 (262 kiện)', phone:'', totalCollect:19460000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 19.460.000 đ', weight:'', note:'Nguồn Excel Sheet T5' },
+        { id:'g_sg_m6', route:'SG_TA', year:2026, month:6, date:'30/06/2026', pickup:'TỔNG HỢP T6', customer:'Tổng đơn hàng SG → TA Tháng 06 (216 kiện)', phone:'', totalCollect:20250000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 20.250.000 đ', weight:'', note:'Nguồn Excel Sheet T6' },
+        { id:'g_sg_m7', route:'SG_TA', year:2026, month:7, date:'31/07/2026', pickup:'TỔNG HỢP T7', customer:'Tổng đơn hàng SG → TA Tháng 07 (162 kiện)', phone:'', totalCollect:20330000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 20.330.000 đ', weight:'', note:'Nguồn Excel Sheet T7' },
+        { id:'g_sg_m8', route:'SG_TA', year:2026, month:8, date:'31/08/2026', pickup:'TỔNG HỢP T8', customer:'Tổng đơn hàng SG → TA Tháng 08 (223 kiện)', phone:'', totalCollect:21620000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 21.620.000 đ', weight:'', note:'Nguồn Excel Sheet T8' },
+        { id:'g_sg_m9', route:'SG_TA', year:2026, month:9, date:'30/09/2026', pickup:'TỔNG HỢP T9', customer:'Tổng đơn hàng SG → TA Tháng 09 (269 kiện)', phone:'', totalCollect:16930000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 16.930.000 đ', weight:'', note:'Nguồn Excel Sheet T9' },
+        { id:'g_sg_m10', route:'SG_TA', year:2026, month:10, date:'31/10/2026', pickup:'TỔNG HỢP T10', customer:'Tổng đơn hàng SG → TA Tháng 10 (302 kiện)', phone:'', totalCollect:17182000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 17.182.000 đ', weight:'', note:'Nguồn Excel Sheet T10' },
+        { id:'g_sg_m11', route:'SG_TA', year:2026, month:11, date:'30/11/2026', pickup:'TỔNG HỢP T11', customer:'Tổng đơn hàng SG → TA Tháng 11 (285 kiện)', phone:'', totalCollect:16860000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 16.860.000 đ', weight:'', note:'Nguồn Excel Sheet T11' },
+        { id:'g_sg_m12', route:'SG_TA', year:2026, month:12, date:'02/12/2026', pickup:'TỔNG HỢP T12', customer:'Tổng đơn hàng SG → TA Tháng 12 (15 kiện)', phone:'', totalCollect:1140000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng Thu 1.140.000 đ', weight:'', note:'Nguồn Excel Sheet T12' },
+
+        // HÀNG TRỊ AN -> SÀI GÒN (Chi tiết T1/2026 — Tổng chuẩn 7.020.000 đ)
+        { id:'g_ta_1', route:'TA_SG', year:2026, month:1, date:'02/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'GARA TRÍ CÔNG', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 kiện', weight:'', note:'' },
+        { id:'g_ta_2', route:'TA_SG', year:2026, month:1, date:'02/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'GARA THUẬN', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 hộp', weight:'', note:'' },
+        { id:'g_ta_3', route:'TA_SG', year:2026, month:1, date:'03/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'MINH GX THANH HÓA', phone:'', totalCollect:190000, discount:'4 kiện -10k', surcharge:'', unitPrice:50000, desc:'4 KIỆN', weight:'', note:'' },
+        { id:'g_ta_4', route:'TA_SG', year:2026, month:1, date:'05/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'GARA TRÍ CÔNG', phone:'', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 HỘP HÀNG', weight:'', note:'' },
+        { id:'g_ta_5', route:'TA_SG', year:2026, month:1, date:'05/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'NH HOÀ ANH', phone:'', totalCollect:170000, discount:'', surcharge:'', unitPrice:170000, desc:'1 THÙNG HÀNG', weight:'15KG', note:'' },
+        { id:'g_ta_6', route:'TA_SG', year:2026, month:1, date:'05/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'NGỌC LINH', phone:'', totalCollect:130000, discount:'Ưu đãi 3 kiện -10k', surcharge:'', unitPrice:45000, desc:'2 BỊCH CÁ + 1 THÙNG XỐP', weight:'', note:'' },
+        { id:'g_ta_7', route:'TA_SG', year:2026, month:1, date:'05/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'TRANH QUANG TRUNG', phone:'0383067178', totalCollect:60000, discount:'', surcharge:'', unitPrice:60000, desc:'1 THÙNG HÀNG', weight:'24KG', note:'' },
+        { id:'g_ta_8', route:'TA_SG', year:2026, month:1, date:'05/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'MOTEL BAY', phone:'0906600185', totalCollect:50000, discount:'', surcharge:'', unitPrice:50000, desc:'1 THÙNG HÀNG', weight:'16KG', note:'' },
+        { id:'g_ta_9', route:'TA_SG', year:2026, month:1, date:'05/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'ĐẠI LỰC', phone:'0776968229', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 HỘP HÀNG', weight:'', note:'' },
+        { id:'g_ta_10', route:'TA_SG', year:2026, month:1, date:'05/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'ĐẶNG PHƯƠNG', phone:'0938878656', totalCollect:40000, discount:'', surcharge:'', unitPrice:40000, desc:'1 HỘP HÀNG', weight:'', note:'' },
+        { id:'g_ta_11', route:'TA_SG', year:2026, month:1, date:'06/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'XE ĐẠP ĐIỆN HOA BIỂN', phone:'', totalCollect:200000, discount:'', surcharge:'', unitPrice:200000, desc:'1 XE ĐẠP ĐIỆN', weight:'', note:'' },
+        { id:'g_ta_rest', route:'TA_SG', year:2026, month:1, date:'31/01/2026', pickup:'VĂN PHÒNG CANDY', customer:'Các đơn hàng ngày 06–31/01 (101 kiện)', phone:'', totalCollect:6020000, discount:'', surcharge:'', unitPrice:0, desc:'Tổng hợp chính xác từ file CSV TA→SG T1/2026 (Tổng 7.020.000 đ)', weight:'', note:'Đã đối soát CSV' }
+      ];
+      return items;
+    }
+
+    function buildSeedTruck2023() {
+      // Đúng 100% số liệu BC XE TẢI - 2023.csv (T06 - T12/2023)
+      const data2023 = [
+        { m: 6, ta: 5000000, sg: 33460000, chi: 270000, thu: 0, note: 'Tháng 06/2023 (Tổng 38.190.000 đ)' },
+        { m: 7, ta: 5600000, sg: 34915000, chi: 460000, thu: 0, note: 'Tháng 07/2023 (Tổng 40.055.000 đ)' },
+        { m: 8, ta: 6310000, sg: 31665000, chi: 395000, thu: 0, note: 'Tháng 08/2023 (Tổng 37.580.000 đ)' },
+        { m: 9, ta: 4880000, sg: 27910000, chi: 150000, thu: 50000, note: 'Tháng 09/2023 (Tổng 32.690.000 đ)' },
+        { m: 10, ta: 7230000, sg: 33390000, chi: 740000, thu: 0, note: 'Tháng 10/2023 (Tổng 39.880.000 đ)' },
+        { m: 11, ta: 8210000, sg: 37310000, chi: 620000, thu: 0, note: 'Tháng 11/2023 (Tổng 44.900.000 đ)' },
+        { m: 12, ta: 6330000, sg: 37060000, chi: 260000, thu: 0, note: 'Tháng 12/2023 (Tổng 43.130.000 đ)' }
+      ];
+      return data2023.map(d => ({
+        id: 'trk_2023_' + d.m,
+        year: 2023, month: d.m,
+        date: `28/${String(d.m).padStart(2, '0')}/2023`,
+        trianManual: d.ta, saigonManual: d.sg,
+        expense: d.chi, extraIncome: d.thu, note: d.note
+      }));
+    }
+
+    function buildSeedBunDau2026() {
+      const rows = [
+        [1, 28, 2, 0, 0, 1500000],
+        [2, 23, 1, 0, 0, 1200000],
+        [3, 28, 2, 0, 0, 1500000],
+        [4, 30, 2, 0, 0, 1600000],
+        [5, 28, 0, 0, 0, 1400000],
+        [6, 30, 0, 0, 0, 1500000],
+        [7, 31, 0, 0, 0, 1560000],
+        [8, 28, 0, 0, 0, 1400000],
+        [9, 27, 0, 0, 0, 1360000],
+        [10, 30, 0, 0, 0, 1500000]
+      ];
+      return rows.map(r => ({
+        id: 'bd_2026_' + r[0], year: 2026, month: r[0],
+        bunDau: r[1], hopDau: r[2], mamTom: r[3], khac: r[4], amount: r[5], note: 'Số liệu chuẩn CSV'
+      }));
+    }
+
+    function buildSeedTickets2026() {
+      const data = [
+        // Tháng 1
+        [1,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-31/01/2026',24,2880000,'ĐÃ THANH TOÁN','0916262111'],
+        [1,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-31/01/2026',40,3600000,'ĐÃ THANH TOÁN','0336232494'],
+        [1,'PHAN THANH TÒNG','1-31/01/2026',50,3500000,'ĐÃ THANH TOÁN','0916784415'],
+        [1,'TRẦN CÔNG THÁI (cọc 3tr300)','1-31/01/2026',56,3920000,'ĐÃ THANH TOÁN','0904933478'],
+        [1,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-31/01/2026',39,3510000,'ĐÃ THANH TOÁN','0389111755'],
+        // Tháng 2
+        [2,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-28/02/2026',15,1800000,'ĐÃ THANH TOÁN','0916262111'],
+        [2,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-28/02/2026',22,1980000,'ĐÃ THANH TOÁN','0336232494'],
+        [2,'PHAN THANH TÒNG','1-28/02/2026',31,2170000,'ĐÃ THANH TOÁN','0916784415'],
+        [2,'TRẦN CÔNG THÁI (cọc 3tr300)','1-28/02/2026',40,2800000,'ĐÃ THANH TOÁN','0904933478'],
+        [2,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-28/02/2026',22,1940000,'ĐÃ THANH TOÁN','0389111755'],
+        // Tháng 3
+        [3,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-31/03/2026',29,3900000,'ĐÃ THANH TOÁN','0916262111'],
+        [3,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-31/03/2026',40,3600000,'ĐÃ THANH TOÁN','0336232494'],
+        [3,'PHAN THANH TÒNG','1-31/03/2026',45,3150000,'ĐÃ THANH TOÁN','0916784415'],
+        [3,'TRẦN CÔNG THÁI (cọc 3tr300)','1-31/03/2026',52,3640000,'ĐÃ THANH TOÁN','0904933478'],
+        [3,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-31/03/2026',40,3600000,'ĐÃ THANH TOÁN','0389111755'],
+        // Tháng 4
+        [4,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-30/04/2026',22,2640000,'ĐÃ THANH TOÁN','0916262111'],
+        [4,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-30/04/2026',37,3330000,'ĐÃ THANH TOÁN','0336232494'],
+        [4,'TRẦN CÔNG THÁI (cọc 3tr300)','1-30/04/2026',45,3150000,'ĐÃ THANH TOÁN','0904933478'],
+        [4,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-30/04/2026',33,2970000,'ĐÃ THANH TOÁN','0389111755'],
+        // Tháng 5
+        [5,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-31/05/2026',22,2640000,'ĐÃ THANH TOÁN','0916262111'],
+        [5,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-31/05/2026',36,3240000,'ĐÃ THANH TOÁN','0336232494'],
+        [5,'TRẦN CÔNG THÁI (cọc 3tr300)','1-31/05/2026',44,3080000,'ĐÃ THANH TOÁN','0904933478'],
+        [5,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-31/05/2026',35,3150000,'ĐÃ THANH TOÁN','0389111755'],
+        // Tháng 6
+        [6,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-30/06/2026',34,4080000,'ĐÃ THANH TOÁN','0916262111'],
+        [6,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-30/06/2026',40,3600000,'ĐÃ THANH TOÁN','0336232494'],
+        [6,'PHAN THANH TÒNG','1-30/06/2026',50,3500000,'ĐÃ THANH TOÁN','0916784415'],
+        [6,'TRẦN CÔNG THÁI (cọc 3tr300)','1-30/06/2026',52,3640000,'ĐÃ THANH TOÁN','0904933478'],
+        [6,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-30/06/2026',43,3870000,'ĐÃ THANH TOÁN','0389111755'],
+        [6,'A CƠ (cọc 3tr850)','1-30/06/2026',51,5100000,'ĐÃ THANH TOÁN','0396376809'],
+        [6,'NGUYỄN THỊ BÍCH CHI (cọc 3tr600)','1-30/06/2026',30,2700000,'ĐÃ THANH TOÁN','0832390009'],
+        // Tháng 7
+        [7,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-31/07/2026',30,3600000,'ĐÃ THANH TOÁN','0916262111'],
+        [7,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-31/07/2026',44,3960000,'ĐÃ THANH TOÁN','0336232494'],
+        [7,'PHAN THANH TÒNG','1-31/07/2026',46,3220000,'CHƯA THANH TOÁN','0916784415'],
+        [7,'TRẦN CÔNG THÁI (cọc 3tr300)','1-31/07/2026',46,3220000,'ĐÃ THANH TOÁN','0904933478'],
+        [7,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-31/07/2026',46,4100000,'ĐÃ THANH TOÁN','0389111755'],
+        [7,'A CƠ (cọc 3tr850)','1-31/07/2026',18,1800000,'ĐÃ THANH TOÁN','0396376809'],
+        [7,'NGUYỄN THỊ BÍCH CHI (cọc 3tr600)','1-31/07/2026',44,3960000,'ĐÃ THANH TOÁN','0832390009'],
+        // Tháng 8
+        [8,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-31/08/2026',24,2880000,'ĐÃ THANH TOÁN','0916262111'],
+        [8,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-31/08/2026',40,3600000,'ĐÃ THANH TOÁN','0336232494'],
+        [8,'PHAN THANH TÒNG','1-31/08/2026',46,3220000,'CHƯA THANH TOÁN','0916784415'],
+        [8,'TRẦN CÔNG THÁI (cọc 3tr300)','1-31/08/2026',34,2380000,'ĐÃ THANH TOÁN','0904933478'],
+        [8,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-31/08/2026',40,3600000,'ĐÃ THANH TOÁN','0389111755'],
+        [8,'NGUYỄN THỊ BÍCH CHI (cọc 3tr600)','1-31/08/2026',40,3600000,'ĐÃ THANH TOÁN','0832390009'],
+        // Tháng 9
+        [9,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-30/09/2026',22,2640000,'ĐÃ THANH TOÁN','0916262111'],
+        [9,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-30/09/2026',35,3150000,'ĐÃ THANH TOÁN','0336232494'],
+        [9,'PHAN THANH TÒNG','1-30/09/2026',44,3080000,'CHƯA THANH TOÁN','0916784415'],
+        [9,'TRẦN CÔNG THÁI (cọc 3tr300)','1-30/09/2026',44,3080000,'ĐÃ THANH TOÁN','0904933478'],
+        [9,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-30/09/2026',46,4140000,'ĐÃ THANH TOÁN','0389111755'],
+        [9,'NGUYỄN THỊ BÍCH CHI (cọc 3tr600)','1-30/09/2026',39,3510000,'ĐÃ THANH TOÁN','0832390009'],
+        [9,'LÊ QUANG THỊNH (cọc 3tr600)','1-30/09/2026',40,3600000,'ĐÃ THANH TOÁN','0974176803'],
+        // Tháng 10
+        [10,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-31/10/2026',30,3600000,'ĐÃ THANH TOÁN','0916262111'],
+        [10,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-31/10/2026',42,3780000,'ĐÃ THANH TOÁN','0336232494'],
+        [10,'PHAN THANH TÒNG','1-31/10/2026',45,3150000,'ĐÃ THANH TOÁN','0916784415'],
+        [10,'TRẦN CÔNG THÁI (cọc 3tr300)','1-31/10/2026',52,3640000,'ĐÃ THANH TOÁN','0904933478'],
+        [10,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-31/10/2026',44,3940000,'ĐÃ THANH TOÁN','0389111755'],
+        [10,'NGUYỄN THỊ BÍCH CHI (cọc 3tr600)','1-31/10/2026',35,3110000,'ĐÃ THANH TOÁN','0832390009'],
+        // Tháng 11
+        [11,'TRẦN NGỌC BÍCH (cọc 3tr600)','1-30/11/2026',38,3420000,'ĐÃ THANH TOÁN','0916262111'],
+        [11,'HUỲNH THỊ LUYẾN (cọc 3tr600)','1-30/11/2026',34,3060000,'ĐÃ THANH TOÁN','0336232494'],
+        [11,'ĐẶNG THỊ THU HÀ (cọc 3tr600)','1-30/11/2026',26,3120000,'CHƯA THANH TOÁN','0389111755'],
+        [11,'NGUYỄN THỊ BÍCH CHI (cọc 3tr600)','1-30/11/2026',36,3240000,'ĐÃ THANH TOÁN','0832390009']
+      ];
+      return data.map((r, i) => ({
+        id: 'vt_' + (i + 1), year: 2026, month: r[0],
+        name: r[1], period: r[2], turns: r[3], amount: r[4], status: r[5], phone: r[6]
+      }));
+    }
+
+    function buildSeedAttendance2026() {
+      const rows = [
+        [1,'Hoàng Thúc Đạt',30,0,''],
+        [1,'Nguyễn Thị Yến Nhi',30,0,''],
+        [1,'Hồ Phương Linh',28.5,0,''],
+        [1,'Trần Nguyễn Thúy Linh',29.5,0,''],
+        [2,'Hoàng Thúc Đạt',26,0,''],
+        [2,'Nguyễn Thị Yến Nhi',23,3,'Tăng ca 3 giờ'],
+        [2,'Hồ Phương Linh',10,0,''],
+        [2,'Trần Nguyễn Thúy Linh',23.5,0,''],
+        [3,'Hoàng Thúc Đạt',29,0,''],
+        [3,'Nguyễn Thị Yến Nhi',29,2,'Tăng ca 2 giờ'],
+        [3,'Trần Thị Ngọc Anh',20.1,0,''],
+        [3,'Trần Nguyễn Thúy Linh',30,4,'Tăng ca 4 giờ'],
+        [4,'Hoàng Thúc Đạt',23,0,''],
+        [4,'Nguyễn Thị Yến Nhi',27,12,'Tăng ca 12 giờ'],
+        [4,'Trần Thị Ngọc Anh',29,10,'Tăng ca 10 giờ'],
+        [4,'Trần Nguyễn Thúy Linh',28,0,''],
+        [5,'Hoàng Thúc Đạt',28,0,''],
+        [5,'Nguyễn Thị Yến Nhi',26,4,'Tăng ca 4 giờ'],
+        [5,'Trần Thị Ngọc Anh',29,0,''],
+        [5,'Trần Nguyễn Thúy Linh',31,0,''],
+        [6,'Nguyễn Thị Yến Nhi',29,7,'Tăng ca 7 giờ'],
+        [6,'Trần Thị Ngọc Anh',28,4,'Tăng ca 4 giờ'],
+        [6,'Trần Nguyễn Thúy Linh',29,6,'Tăng ca 6 giờ'],
+        [6,'TRẦN HỮU NHẬT KHA',16,0,''],
+        [6,'PHẠM XUÂN CHIẾN',15,0,''],
+        [7,'Nguyễn Thị Yến Nhi',30,20,'Tăng ca 20 giờ'],
+        [7,'Trần Thị Ngọc Anh',30,3,'Tăng ca 3 giờ'],
+        [7,'Trần Nguyễn Thúy Linh',30,0,''],
+        [7,'ĐOÀN NGUYỄN ANH PHƯƠNG',31,0,''],
+        [7,'PHẠM XUÂN CHIẾN',31,0,''],
+        [8,'Nguyễn Thị Yến Nhi',31,2,''],
+        [8,'Trần Thị Ngọc Anh',31,3,''],
+        [8,'Trần Nguyễn Thúy Linh',31,4,''],
+        [8,'ĐOÀN NGUYỄN ANH PHƯƠNG',29.5,0,''],
+        [8,'PHẠM XUÂN CHIẾN',31,0,''],
+        [9,'Nguyễn Thị Yến Nhi',27.5,13,''],
+        [9,'Trần Thị Ngọc Anh',25,2,''],
+        [9,'Trần Nguyễn Thúy Linh',30,16,''],
+        [9,'ĐOÀN NGUYỄN ANH PHƯƠNG',29,0,''],
+        [9,'PHẠM XUÂN CHIẾN',30,0,''],
+        [10,'Nguyễn Thị Yến Nhi',28,7,''],
+        [10,'Trần Thị Ngọc Anh',29,7,''],
+        [10,'Trần Nguyễn Thúy Linh',30,12,''],
+        [10,'PHẠM XUÂN CHIẾN',27,0,''],
+        [10,'NGUYỄN ĐÌNH TÀI',30,0,''],
+        [11,'Nguyễn Thị Yến Nhi',30,8,''],
+        [11,'Trần Thị Ngọc Anh',16,0,''],
+        [11,'Trần Nguyễn Thúy Linh',30,0,''],
+        [11,'PHẠM XUÂN CHIẾN',30,0,''],
+        [11,'NGUYỄN ĐÌNH TÀI',29,0,''],
+        [12,'Nguyễn Thị Yến Nhi',31,0,''],
+        [12,'Trần Nguyễn Thúy Linh',31,0,''],
+        [12,'PHẠM XUÂN CHIẾN',31,0,''],
+        [12,'NGUYỄN ĐÌNH TÀI',31,0,'']
+      ];
+      return rows.map((r, i) => ({
+        id: 'att_' + (i + 1), year: 2026, month: r[0],
+        staff: r[1], workDays: r[2], otHours: r[3], note: r[4]
+      }));
+    }
+
+    function getDefaultState() {
+      return {
+        version: 3,
+        updatedAt: Date.now(),
+        sheetUrl: '',
+        lockedMonths: [],
+        users: [
+          { id: 'u_admin', username: 'admin', password: 'kitty2026', fullName: 'Mỹ Tú (Quản Trị)', role: 'admin', power: '10/10' },
+          { id: 'u_nhi', username: 'yennhi', password: 'nhi2026', fullName: 'Nguyễn Thị Yến Nhi', role: 'operator', power: '7/10' },
+          { id: 'u_linh', username: 'thuylinh', password: 'linh2026', fullName: 'Trần Nguyễn Thúy Linh', role: 'operator', power: '7/10' }
+        ],
+        fuel: buildSeedFuel2026Jan(),
+        goods: buildSeedGoods2026(),
+        truck: buildSeedTruck2023(),
+        bunDau: buildSeedBunDau2026(),
+        tickets: buildSeedTickets2026(),
+        attendance: buildSeedAttendance2026(),
+        logs: [
+          { time: new Date().toLocaleString('vi-VN'), user: 'Hệ thống', action: 'Khởi tạo dữ liệu chuẩn 2023, 2026 & hỗ trợ năm 2027' }
+        ]
+      };
+    }
+
+    let STATE = getDefaultState();
+
+    // =========================================================================
+    // 3. STATE PERSISTENCE (LOCAL + FIREBASE + GOOGLE SHEETS)
+    // =========================================================================
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.users && parsed.fuel) {
+            STATE = Object.assign(getDefaultState(), parsed);
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('LocalStorage load error:', e);
+      }
+      STATE = getDefaultState();
+    }
+
+    function saveState(logAction = '') {
+      STATE.updatedAt = Date.now();
+      if (logAction && CURRENT_USER) {
+        STATE.logs = STATE.logs || [];
+        STATE.logs.unshift({ time: new Date().toLocaleString('vi-VN'), user: CURRENT_USER.fullName, action: logAction });
+        if (STATE.logs.length > 80) STATE.logs.length = 80;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      } catch (e) {
+        console.warn('LocalStorage save error:', e);
+      }
+      if (window.__fb && window.__fb.ready) {
+        try {
+          const ref = window.__fb.doc(window.__fb.db, 'artifacts', window.__fb.appId, 'public', 'data', 'kitty_transport', 'main_state');
+          window.__fb.setDoc(ref, STATE).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    window.applyCloudState = function(cloudData) {
+      if (!cloudData || !cloudData.updatedAt) return;
+      if (cloudData.updatedAt > (STATE.updatedAt || 0)) {
+        STATE = Object.assign(getDefaultState(), cloudData);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch (e) {}
+        if (CURRENT_USER) renderActiveTab();
+      }
+    };
+
+    // =========================================================================
+    // 4. AUTHENTICATION & NAVIGATION
+    // =========================================================================
+    function quickFillLogin(u, p) {
+      document.getElementById('login-username').value = u;
+      document.getElementById('login-password').value = p;
+    }
+
+    function toggleLoginPass() {
+      const inp = document.getElementById('login-password');
+      const icon = document.getElementById('login-eye-icon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        inp.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value.trim();
+      const remember = document.getElementById('login-remember').checked;
+      const found = (STATE.users || []).find(x => x.username === u && x.password === p);
+      if (!found) {
+        showToast('Sai tên đăng nhập hoặc mật khẩu! Vui lòng kiểm tra lại.', 'error');
+        return;
+      }
+      CURRENT_USER = found;
+      if (remember) {
+        localStorage.setItem(AUTH_KEY, JSON.stringify({ username: u, password: p }));
+      } else {
+        localStorage.removeItem(AUTH_KEY);
+      }
+      enterApp();
+      showToast(`Chào mừng ${found.fullName} đã đăng nhập! 🎀`, 'success');
+    }
+
+    function handleLogout() {
+      CURRENT_USER = null;
+      localStorage.removeItem(AUTH_KEY);
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      showToast('Đã đăng xuất an toàn.', 'info');
+    }
+
+    function enterApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      document.getElementById('nav-user-name').textContent = CURRENT_USER.fullName;
+      const roleEl = document.getElementById('nav-user-role');
+      if (isAdmin()) {
+        roleEl.textContent = '👑 Quản trị viên (10/10)';
+        roleEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full inline-block bg-amber-100 text-amber-800 border border-amber-300';
+        document.getElementById('admin-tab-btn').classList.remove('hidden');
+      } else {
+        roleEl.textContent = '🎧 Tổng đài viên (7/10)';
+        roleEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full inline-block bg-sky-100 text-sky-700 border border-sky-200';
+        document.getElementById('admin-tab-btn').classList.add('hidden');
+      }
+      switchTab(ACTIVE_TAB === 'admin' && !isAdmin() ? 'dashboard' : ACTIVE_TAB);
+    }
+
+    function toggleSidebar(open) {
+      const sb = document.getElementById('left-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (!sb || !bd) return;
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tab) {
+      if (tab === 'admin' && !isAdmin()) return showToast('Chỉ Quản trị viên (10/10) mới được truy cập mục này!', 'error');
+      ACTIVE_TAB = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('kitty-tab-active', btn.dataset.tab === tab);
+      });
+      toggleSidebar(false);
+      updateLockedBanner();
+      renderActiveTab();
+    }
+
+    function onGlobalFilterChange() {
+      updateLockedBanner();
+      renderActiveTab();
+    }
+
+    function updateLockedBanner() {
+      const y = getSelectedYear(), m = getSelectedMonth();
+      const locked = isMonthLocked(y, m);
+      const banner = document.getElementById('locked-banner');
+      const unlockBtn = document.getElementById('unlock-quick-btn');
+      if (locked) {
+        banner.classList.remove('hidden');
+        unlockBtn.classList.toggle('hidden', !isAdmin());
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function toggleLockCurrentMonth() {
+      if (!isAdmin()) return;
+      const y = getSelectedYear(), m = getSelectedMonth();
+      if (!m) return showToast('Hãy chọn 1 tháng cụ thể để khóa/mở khóa.', 'warn');
+      const key = `${y}-${String(m).padStart(2, '0')}`;
+      STATE.lockedMonths = STATE.lockedMonths || [];
+      if (STATE.lockedMonths.includes(key)) {
+        STATE.lockedMonths = STATE.lockedMonths.filter(k => k !== key);
+        saveState(`Mở khóa kỳ ${key}`);
+        showToast(`Đã mở khóa kỳ ${key}`, 'success');
+      } else {
+        STATE.lockedMonths.push(key);
+        saveState(`Khóa kỳ ${key}`);
+        showToast(`Đã khóa chỉnh sửa kỳ ${key}`, 'warn');
+      }
+      updateLockedBanner();
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 5. GLOBAL SEARCH
+    // =========================================================================
+    function onGlobalSearch(val) {
+      const q = (val || '').trim().toLowerCase();
+      const panel = document.getElementById('global-search-panel');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (!q) {
+        panel.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+      clearBtn.classList.remove('hidden');
+      panel.classList.remove('hidden');
+      document.getElementById('search-keyword-label').textContent = `"${val}"`;
+
+      const hits = [];
+      (STATE.fuel || []).forEach(r => {
+        if (`${r.plate} ${r.date} ${r.fuelType} ${r.payment} ${r.note}`.toLowerCase().includes(q)) {
+          hits.push({ tag: '⛽ Dầu', title: `${r.plate} (${r.date})`, sub: `${fmtNum(r.liters, 2)} L • ${fmtVND(r.amount)} • ${r.payment}`, tab: 'fuel', y: r.year, m: r.month });
+        }
+      });
+      (STATE.goods || []).forEach(r => {
+        if (`${r.customer} ${r.phone} ${r.pickup} ${r.desc} ${r.date} ${r.note}`.toLowerCase().includes(q)) {
+          hits.push({ tag: r.route === 'SG_TA' ? '📦 SG→TA' : '📦 TA→SG', title: `${r.customer} (${r.date})`, sub: `${fmtVND(r.totalCollect)} • ${r.desc || ''} ${r.phone || ''}`, tab: 'goods', y: r.year, m: r.month });
+        }
+      });
+      (STATE.tickets || []).forEach(r => {
+        if (`${r.name} ${r.phone} ${r.status}`.toLowerCase().includes(q)) {
+          hits.push({ tag: '🎫 Vé tháng', title: `${r.name} (T${r.month}/${r.year})`, sub: `${r.turns} lượt • ${fmtVND(r.amount)} • ${r.status}`, tab: 'services', y: r.year, m: r.month });
+        }
+      });
+      (STATE.attendance || []).forEach(r => {
+        if (`${r.staff} ${r.note}`.toLowerCase().includes(q)) {
+          hits.push({ tag: '⏰ Chấm công', title: `${r.staff} (T${r.month}/${r.year})`, sub: `Công: ${r.workDays} • Tăng ca: ${r.otHours} giờ`, tab: 'attendance', y: r.year, m: r.month });
+        }
+      });
+
+      const box = document.getElementById('global-search-results');
+      if (!hits.length) {
+        box.innerHTML = `<div class="col-span-full text-xs font-bold text-pink-500 py-3 text-center">Không tìm thấy dữ liệu khớp với "${esc(val)}".</div>`;
+        return;
+      }
+      box.innerHTML = hits.slice(0, 30).map(h => `
+        <button onclick="jumpToSearchResult('${h.tab}', ${h.y}, ${h.m})" class="text-left p-3 rounded-xl bg-white hover:bg-pink-100/70 border border-pink-200 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-pink-100 text-kitty-deep">${h.tag}</span>
+            <span class="text-[10px] font-bold text-pink-400">T${h.m}/${h.y}</span>
+          </div>
+          <div class="text-xs font-extrabold text-kitty-text mt-1 truncate">${esc(h.title)}</div>
+          <div class="text-[11px] font-semibold text-pink-600 truncate">${esc(h.sub)}</div>
+        </button>
+      `).join('');
+    }
+
+    function jumpToSearchResult(tab, y, m) {
+      document.getElementById('global-year').value = String(y);
+      document.getElementById('global-month').value = String(m);
+      clearGlobalSearch();
+      switchTab(tab);
+    }
+
+    function clearGlobalSearch() {
+      const inp = document.getElementById('global-search');
+      if (inp) inp.value = '';
+      document.getElementById('global-search-panel').classList.add('hidden');
+      document.getElementById('clear-search-btn').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. CORE CALCULATION HELPERS (SYNC GOODS -> TRUCK REPORT)
+    // =========================================================================
+    function filterByPeriod(arr) {
+      const y = getSelectedYear(), m = getSelectedMonth();
+      return (arr || []).filter(r => r.year === y && (m === 0 || r.month === m));
+    }
+
+    function getSyncedTruckDailyRows(year, month) {
+      // Tự động gom Hàng SG->TA và TA->SG theo từng ngày + ghép Chi/Phát sinh thu từ STATE.truck
+      const map = {};
+      const goods = (STATE.goods || []).filter(g => g.year === year && (month === 0 || g.month === month));
+      goods.forEach(g => {
+        const key = g.date || `01/${String(g.month).padStart(2,'0')}/${g.year}`;
+        if (!map[key]) map[key] = { date: key, month: g.month, year: g.year, trian: 0, saigon: 0, expense: 0, extraIncome: 0, note: 'Tự động đồng bộ từ Hàng Hóa', manualId: null };
+        if (g.route === 'TA_SG') map[key].trian += Number(g.totalCollect) || 0;
+        else map[key].saigon += Number(g.totalCollect) || 0;
+      });
+      const manuals = (STATE.truck || []).filter(t => t.year === year && (month === 0 || t.month === month));
+      manuals.forEach(t => {
+        const key = t.date;
+        if (!map[key]) map[key] = { date: key, month: t.month, year: t.year, trian: 0, saigon: 0, expense: 0, extraIncome: 0, note: '', manualId: t.id };
+        map[key].trian += Number(t.trianManual) || 0;
+        map[key].saigon += Number(t.saigonManual) || 0;
+        map[key].expense += Number(t.expense) || 0;
+        map[key].extraIncome += Number(t.extraIncome) || 0;
+        if (t.note) map[key].note = t.note;
+        map[key].manualId = t.id;
+      });
+      return Object.values(map).map(r => ({
+        ...r,
+        netTotal: r.trian + r.saigon + r.extraIncome - r.expense
+      })).sort((a, b) => a.month - b.month || a.date.localeCompare(b.date));
+    }
+
+    function destroyCharts() {
+      ACTIVE_CHARTS.forEach(c => { try { c.destroy(); } catch (e) {} });
+      ACTIVE_CHARTS = [];
+    }
+
+    function renderActiveTab() {
+      destroyCharts();
+      const main = document.getElementById('main-content');
+      if (!main) return;
+      switch (ACTIVE_TAB) {
+        case 'dashboard': renderDashboard(main); break;
+        case 'fuel': renderFuel(main); break;
+        case 'goods': renderGoods(main); break;
+        case 'truck': renderTruck(main); break;
+        case 'services': renderServices(main); break;
+        case 'attendance': renderAttendance(main); break;
+        case 'sync': renderSync(main); break;
+        case 'admin': renderAdmin(main); break;
+      }
+    }
+
+    // =========================================================================
+    // TAB 1: DASHBOARD TỔNG QUAN THEO THÁNG
+    // =========================================================================
+    function renderDashboard(el) {
+      const y = getSelectedYear(), m = getSelectedMonth();
+      const periodLabel = m === 0 ? `Cả năm ${y}` : `Tháng ${String(m).padStart(2,'0')}/${y}`;
+
+      const fuelList = filterByPeriod(STATE.fuel);
+      const totalFuelMoney = fuelList.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const totalFuelLiters = fuelList.reduce((s, r) => s + (Number(r.liters) || 0), 0);
+
+      const truckRows = getSyncedTruckDailyRows(y, m);
+      const totalTruckNet = truckRows.reduce((s, r) => s + r.netTotal, 0);
+
+      const bdList = filterByPeriod(STATE.bunDau);
+      const totalBunDau = bdList.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      const vtList = filterByPeriod(STATE.tickets);
+      const totalTickets = vtList.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      const totalRevenue = totalTruckNet + totalBunDau + totalTickets;
+      const netProfit = totalRevenue - totalFuelMoney;
+
+      // Tính theo từng đầu xe
+      const plateMap = {};
+      fuelList.forEach(r => {
+        if (!plateMap[r.plate]) plateMap[r.plate] = { plate: r.plate, liters: 0, amount: 0, count: 0, fuelType: r.fuelType };
+        plateMap[r.plate].liters += Number(r.liters) || 0;
+        plateMap[r.plate].amount += Number(r.amount) || 0;
+        plateMap[r.plate].count += 1;
+      });
+      const plateStats = Object.values(plateMap).sort((a, b) => b.amount - a.amount);
+
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-kitty-deep flex items-center gap-2">
+              <i class="fa-solid fa-sparkles"></i> Báo Cáo Tổng Quan — ${periodLabel}
+            </h2>
+            <p class="text-xs font-semibold text-pink-500">Tổng hợp doanh thu vận tải, vé tháng, bún đậu và chi phí nhiên liệu theo từng đầu xe</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="switchTab('fuel')" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-extrabold transition">
+              <i class="fa-solid fa-gas-pump mr-1"></i>Chi tiết Dầu
+            </button>
+            <button onclick="switchTab('truck')" class="kitty-btn px-3.5 py-2 rounded-xl text-xs font-extrabold">
+              <i class="fa-solid fa-truck-fast mr-1"></i>Báo cáo Xe tải
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="kitty-card p-4 border-l-4 border-l-kitty-pink">
+            <div class="text-xs font-bold text-pink-500 flex items-center justify-between">
+              <span>TỔNG DOANH THU HÀNG & DỊCH VỤ</span>
+              <i class="fa-solid fa-sack-dollar text-kitty-pink text-base"></i>
+            </div>
+            <div class="text-xl font-extrabold text-kitty-deep mt-1.5">${fmtVND(totalRevenue)}</div>
+            <div class="text-[11px] font-semibold text-pink-400 mt-1">Xe tải: ${fmtVND(totalTruckNet)} • Vé: ${fmtVND(totalTickets)}</div>
+          </div>
+
+          <div class="kitty-card p-4 border-l-4 border-l-sky-400">
+            <div class="text-xs font-bold text-sky-600 flex items-center justify-between">
+              <span>CHI PHÍ NHIÊN LIỆU (${plateStats.length} ĐẦU XE)</span>
+              <i class="fa-solid fa-gas-pump text-sky-500 text-base"></i>
+            </div>
+            <div class="text-xl font-extrabold text-sky-700 mt-1.5">${fmtVND(totalFuelMoney)}</div>
+            <div class="text-[11px] font-semibold text-sky-500 mt-1">Tổng tiêu thụ: ${fmtNum(totalFuelLiters, 2)} lít (${fuelList.length} lượt)</div>
+          </div>
+
+          <div class="kitty-card p-4 border-l-4 border-l-emerald-400">
+            <div class="text-xs font-bold text-emerald-600 flex items-center justify-between">
+              <span>LỢI NHUẬN TẠM TÍNH (THU - DẦU)</span>
+              <i class="fa-solid fa-chart-line text-emerald-500 text-base"></i>
+            </div>
+            <div class="text-xl font-extrabold ${netProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'} mt-1.5">${fmtVND(netProfit)}</div>
+            <div class="text-[11px] font-semibold text-emerald-500 mt-1">Bún đậu: ${fmtVND(totalBunDau)}</div>
+          </div>
+
+          <div class="kitty-card p-4 border-l-4 border-l-amber-400">
+            <div class="text-xs font-bold text-amber-600 flex items-center justify-between">
+              <span>NHÂN SỰ & TĂNG CA</span>
+              <i class="fa-solid fa-users text-amber-500 text-base"></i>
+            </div>
+            <div class="text-xl font-extrabold text-amber-700 mt-1.5">${filterByPeriod(STATE.attendance).reduce((s,a)=>s+(Number(a.otHours)||0),0)} giờ tăng ca</div>
+            <div class="text-[11px] font-semibold text-amber-500 mt-1">${filterByPeriod(STATE.attendance).length} bản ghi chấm công kỳ này</div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="kitty-card p-4">
+            <h3 class="text-sm font-extrabold text-kitty-deep mb-3"><i class="fa-solid fa-chart-column mr-1.5"></i>Biểu đồ Doanh Thu 12 Tháng (Năm ${y})</h3>
+            <div class="h-64"><canvas id="chart-monthly-rev"></canvas></div>
+          </div>
+          <div class="kitty-card p-4">
+            <h3 class="text-sm font-extrabold text-sky-700 mb-3"><i class="fa-solid fa-truck mr-1.5"></i>Chi Phí Nhiên Liệu Theo Đầu Xe (${periodLabel})</h3>
+            <div class="h-64"><canvas id="chart-plate-fuel"></canvas></div>
+          </div>
+        </div>
+
+        <!-- PLATE SUMMARY TABLE -->
+        <div class="kitty-card p-4">
+          <h3 class="text-sm font-extrabold text-kitty-deep mb-3">⛽ Bảng Tổng Hợp Nhiên Liệu & Chi Phí Từng Đầu Xe (${periodLabel})</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-pink-50 text-kitty-deep border-b border-pink-200">
+                  <th class="p-2.5 rounded-tl-xl">Biển số xe</th>
+                  <th class="p-2.5">Loại nhiên liệu</th>
+                  <th class="p-2.5 text-center">Số lượt đổ</th>
+                  <th class="p-2.5 text-right">Tổng số lít</th>
+                  <th class="p-2.5 text-right rounded-tr-xl">Tổng tiền (VNĐ)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pink-100 font-semibold">
+                ${plateStats.length ? plateStats.map(p => `
+                  <tr class="hover:bg-pink-50/50">
+                    <td class="p-2.5 font-extrabold text-sky-700">${esc(p.plate)}</td>
+                    <td class="p-2.5">${esc(p.fuelType)}</td>
+                    <td class="p-2.5 text-center">${p.count}</td>
+                    <td class="p-2.5 text-right font-bold">${fmtNum(p.liters, 3)} L</td>
+                    <td class="p-2.5 text-right font-extrabold text-kitty-deep">${fmtVND(p.amount)}</td>
+                  </tr>
+                `).join('') : `<tr><td colspan="5" class="p-4 text-center text-pink-400">Chưa có dữ liệu nhiên liệu trong kỳ này.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Chart 1: 12 months revenue
+      const labels12 = Array.from({ length: 12 }, (_, i) => `T${i + 1}`);
+      const rev12 = labels12.map((_, idx) => {
+        const mm = idx + 1;
+        const tNet = getSyncedTruckDailyRows(y, mm).reduce((s, r) => s + r.netTotal, 0);
+        const bd = (STATE.bunDau || []).filter(r => r.year === y && r.month === mm).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        const vt = (STATE.tickets || []).filter(r => r.year === y && r.month === mm).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        return Math.round((tNet + bd + vt) / 1000000 * 100) / 100;
+      });
+      const fuel12 = labels12.map((_, idx) => {
+        const mm = idx + 1;
+        const fl = (STATE.fuel || []).filter(r => r.year === y && r.month === mm).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        return Math.round(fl / 1000000 * 100) / 100;
+      });
+
+      const ctx1 = document.getElementById('chart-monthly-rev');
+      if (ctx1) {
+        ACTIVE_CHARTS.push(new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: labels12,
+            datasets: [
+              { label: 'Tổng Thu (Triệu đ)', data: rev12, backgroundColor: '#0284C7', borderRadius: 6 },
+              { label: 'Tiền Dầu (Triệu đ)', data: fuel12, backgroundColor: '#7DD3FC', borderRadius: 6 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        }));
+      }
+
+      const ctx2 = document.getElementById('chart-plate-fuel');
+      if (ctx2) {
+        ACTIVE_CHARTS.push(new Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: plateStats.map(p => p.plate),
+            datasets: [{ label: 'Chi phí dầu (VNĐ)', data: plateStats.map(p => p.amount), backgroundColor: '#0EA5E9', borderRadius: 6 }]
+          },
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        }));
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: CÔNG NỢ DẦU (CHI TIẾT TỪNG ĐẦU XE)
+    // =========================================================================
+    function renderFuel(el) {
+      const list = filterByPeriod(STATE.fuel);
+      const totalLiters = list.reduce((s, r) => s + (Number(r.liters) || 0), 0);
+      const totalMoney = list.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const cashMoney = list.filter(r => r.payment === 'Tiền mặt').reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const ckMoney = list.filter(r => r.payment !== 'Tiền mặt').reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      // Group by plate
+      const byPlate = {};
+      list.forEach(r => {
+        if (!byPlate[r.plate]) byPlate[r.plate] = { plate: r.plate, liters: 0, amount: 0, count: 0, payment: r.payment };
+        byPlate[r.plate].liters += Number(r.liters) || 0;
+        byPlate[r.plate].amount += Number(r.amount) || 0;
+        byPlate[r.plate].count++;
+      });
+
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-kitty-deep"><i class="fa-solid fa-gas-pump mr-2 text-sky-500"></i>Sổ Theo Dõi Công Nợ Dầu</h2>
+            <p class="text-xs font-semibold text-pink-500">Tổng: <b>${fmtNum(totalLiters, 3)} lít</b> • Thành tiền: <b class="text-kitty-deep">${fmtVND(totalMoney)}</b> (Tiền mặt: ${fmtVND(cashMoney)} | CK: ${fmtVND(ckMoney)})</p>
+          </div>
+          ${canEditCurrentPeriod() ? `
+            <button onclick="openFuelModal()" class="kitty-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Thêm lượt đổ dầu
+            </button>` : ''}
+        </div>
+
+        <!-- Per-truck summary cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          ${Object.values(byPlate).sort((a,b)=>b.amount-a.amount).map(p => `
+            <div class="kitty-card p-3 bg-gradient-to-br from-white to-sky-50/50">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-sky-700">${esc(p.plate)}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-pink-100 text-pink-700">${p.count} lượt</span>
+              </div>
+              <div class="text-sm font-extrabold text-kitty-deep mt-1">${fmtVND(p.amount)}</div>
+              <div class="text-[11px] font-bold text-sky-600">${fmtNum(p.liters, 3)} lít</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Detailed Table -->
+        <div class="kitty-card p-4">
+          <div class="overflow-x-auto max-h-[520px]">
+            <table class="w-full text-xs text-left border-collapse table-sticky">
+              <thead>
+                <tr class="text-kitty-deep border-b border-pink-200">
+                  <th class="p-2.5">Ngày</th>
+                  <th class="p-2.5">Biển số xe</th>
+                  <th class="p-2.5">Nhiên liệu</th>
+                  <th class="p-2.5 text-right">Số lít</th>
+                  <th class="p-2.5 text-right">Đơn giá</th>
+                  <th class="p-2.5 text-right">Thành tiền</th>
+                  <th class="p-2.5">Hình thức</th>
+                  <th class="p-2.5">Ghi chú</th>
+                  <th class="p-2.5 text-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pink-100 font-semibold">
+                ${list.length ? list.map(r => `
+                  <tr class="hover:bg-pink-50/60">
+                    <td class="p-2.5 whitespace-nowrap">${esc(r.date)}</td>
+                    <td class="p-2.5 font-extrabold text-sky-700 whitespace-nowrap">${esc(r.plate)}</td>
+                    <td class="p-2.5 whitespace-nowrap">${esc(r.fuelType)}</td>
+                    <td class="p-2.5 text-right">${fmtNum(r.liters, 3)}</td>
+                    <td class="p-2.5 text-right">${fmtNum(r.unitPrice)}</td>
+                    <td class="p-2.5 text-right font-extrabold text-kitty-deep">${fmtVND(r.amount)}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.payment === 'Tiền mặt' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">${esc(r.payment)}</span></td>
+                    <td class="p-2.5">${esc(r.note)}</td>
+                    <td class="p-2.5 text-center whitespace-nowrap">
+                      ${canEditCurrentPeriod() ? `<button onclick="openFuelModal('${r.id}')" class="text-sky-600 hover:text-sky-800 mr-2" title="Sửa"><i class="fa-solid fa-pen"></i></button>` : ''}
+                      ${isAdmin() ? `<button onclick="deleteFuel('${r.id}')" class="text-rose-500 hover:text-rose-700" title="Xóa"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="9" class="p-6 text-center text-pink-400">Chưa có bản ghi dầu nào trong kỳ này.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openFuelModal(editId = null) {
+      const rec = editId ? STATE.fuel.find(x => x.id === editId) : null;
+      const y = rec ? rec.year : getSelectedYear();
+      const m = rec ? rec.month : (getSelectedMonth() || 1);
+      const plates = [...new Set(STATE.fuel.map(x => x.plate))];
+      openModal(
+        `<i class="fa-solid fa-gas-pump"></i> ${rec ? 'Chỉnh sửa lượt đổ dầu' : 'Thêm lượt đổ dầu mới'}`,
+        `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold block mb-1">Ngày (DD/MM/YYYY)</label>
+            <input id="f-date" value="${esc(rec ? rec.date : `01/${String(m).padStart(2,'0')}/${y}`)}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Biển số xe (có gợi ý)</label>
+            <input id="f-plate" list="plate-datalist" value="${esc(rec?.plate || '')}" placeholder="VD: 60B-046.00" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+            <datalist id="plate-datalist">${plates.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Loại nhiên liệu</label>
+            <select id="f-type" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold">
+              ${['DO 0,01%S','DO 0,05S-II','XĂNG 95'].map(t => `<option ${rec?.fuelType===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Hình thức thanh toán</label>
+            <select id="f-pay" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold">
+              <option ${rec?.payment==='Tiền mặt'?'selected':''}>Tiền mặt</option>
+              <option ${rec?.payment==='Chuyển khoản'?'selected':''}>Chuyển khoản</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Số lít</label>
+            <input id="f-liters" type="number" step="0.001" value="${rec?.liters || ''}" oninput="autoCalcFuel()" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Đơn giá (VNĐ/lít)</label>
+            <input id="f-price" type="number" value="${rec?.unitPrice || 18200}" oninput="autoCalcFuel()" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Thành tiền (VNĐ)</label>
+            <input id="f-amount" type="number" value="${rec?.amount || ''}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-extrabold text-kitty-deep" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Ghi chú</label>
+            <input id="f-note" value="${esc(rec?.note || '')}" placeholder="VD: NHI TT" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+        </div>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 font-bold text-xs">Hủy</button>
+         <button onclick="saveFuel('${editId || ''}')" class="kitty-btn px-4 py-2 rounded-xl font-bold text-xs">Lưu dữ liệu</button>`
+      );
+    }
+
+    function autoCalcFuel() {
+      const l = parseFloat(document.getElementById('f-liters').value) || 0;
+      const p = parseFloat(document.getElementById('f-price').value) || 0;
+      document.getElementById('f-amount').value = Math.round(l * p);
+    }
+
+    function saveFuel(editId) {
+      const date = document.getElementById('f-date').value.trim();
+      const plate = document.getElementById('f-plate').value.trim().toUpperCase();
+      const fuelType = document.getElementById('f-type').value;
+      const payment = document.getElementById('f-pay').value;
+      const liters = parseFloat(document.getElementById('f-liters').value) || 0;
+      const unitPrice = parseInt(document.getElementById('f-price').value) || 0;
+      const amount = parseInt(document.getElementById('f-amount').value) || Math.round(liters * unitPrice);
+      const note = document.getElementById('f-note').value.trim();
+      if (!plate || !liters) return showToast('Vui lòng nhập Biển số xe và Số lít!', 'error');
+
+      const parts = date.split('/');
+      const month = parts.length === 3 ? parseInt(parts[1]) : (getSelectedMonth() || 1);
+      const year = parts.length === 3 ? parseInt(parts[2]) : getSelectedYear();
+
+      if (editId) {
+        const idx = STATE.fuel.findIndex(x => x.id === editId);
+        if (idx >= 0) STATE.fuel[idx] = { ...STATE.fuel[idx], date, month, year, plate, fuelType, payment, liters, unitPrice, amount, note };
+        saveState(`Sửa dầu xe ${plate} (${date})`);
+      } else {
+        STATE.fuel.unshift({ id: uid(), date, month, year, plate, fuelType, payment, liters, unitPrice, amount, note });
+        saveState(`Thêm dầu xe ${plate} (${liters}L)`);
+      }
+      closeModal();
+      renderActiveTab();
+      showToast('Đã lưu dữ liệu công nợ dầu!', 'success');
+    }
+
+    function deleteFuel(id) {
+      if (!isAdmin()) return;
+      confirmAction('Xóa bản ghi dầu', 'Bạn chắc chắn muốn xóa lượt đổ dầu này?', () => {
+        STATE.fuel = STATE.fuel.filter(x => x.id !== id);
+        saveState('Xóa 1 lượt đổ dầu');
+        renderActiveTab();
+        showToast('Đã xóa bản ghi dầu.', 'info');
+      });
+    }
+
+    // =========================================================================
+    // TAB 3: HÀNG HÓA (SÀI GÒN ↔ TRỊ AN) — GỢI Ý TRÙNG LẶP & AUTO-SYNC XE TẢI
+    // =========================================================================
+    function renderGoods(el) {
+      const allInPeriod = filterByPeriod(STATE.goods);
+      const list = allInPeriod.filter(g => g.route === GOODS_SUBTAB);
+      const sumSG = allInPeriod.filter(g => g.route === 'SG_TA').reduce((s, r) => s + (Number(r.totalCollect) || 0), 0);
+      const sumTA = allInPeriod.filter(g => g.route === 'TA_SG').reduce((s, r) => s + (Number(r.totalCollect) || 0), 0);
+
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-kitty-deep"><i class="fa-solid fa-boxes-stacked mr-2"></i>Quản Lý Hàng Hóa (Đồng Bộ Tự Động Sang Báo Cáo Xe Tải)</h2>
+            <p class="text-xs font-semibold text-pink-500">SG → Trị An: <b>${fmtVND(sumSG)}</b> • Trị An → SG: <b>${fmtVND(sumTA)}</b> • Tổng: <b class="text-kitty-deep">${fmtVND(sumSG + sumTA)}</b></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="GOODS_SUBTAB='SG_TA';renderActiveTab()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${GOODS_SUBTAB==='SG_TA' ? 'kitty-tab-active' : 'bg-white border border-pink-200 text-pink-700'}">Sài Gòn → Trị An</button>
+            <button onclick="GOODS_SUBTAB='TA_SG';renderActiveTab()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${GOODS_SUBTAB==='TA_SG' ? 'kitty-tab-active' : 'bg-white border border-pink-200 text-pink-700'}">Trị An → Sài Gòn</button>
+            ${canEditCurrentPeriod() ? `<button onclick="openGoodsModal()" class="kitty-btn px-4 py-2 rounded-xl text-xs font-extrabold"><i class="fa-solid fa-plus mr-1"></i>Nhập đơn hàng</button>` : ''}
+          </div>
+        </div>
+
+        <div class="kitty-card p-4">
+          <div class="overflow-x-auto max-h-[540px]">
+            <table class="w-full text-xs text-left border-collapse table-sticky">
+              <thead>
+                <tr class="text-kitty-deep border-b border-pink-200">
+                  <th class="p-2.5">Ngày</th>
+                  <th class="p-2.5">Điểm lấy</th>
+                  <th class="p-2.5">Tên khách</th>
+                  <th class="p-2.5">Số ĐT</th>
+                  <th class="p-2.5 text-right">Tổng Thu (VNĐ)</th>
+                  <th class="p-2.5">Diễn giải</th>
+                  <th class="p-2.5">Trọng lượng</th>
+                  <th class="p-2.5">Ghi chú / Ưu đãi</th>
+                  <th class="p-2.5 text-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pink-100 font-semibold">
+                ${list.length ? list.map(r => `
+                  <tr class="hover:bg-pink-50/60">
+                    <td class="p-2.5 whitespace-nowrap">${esc(r.date)}</td>
+                    <td class="p-2.5 font-bold text-sky-700">${esc(r.pickup)}</td>
+                    <td class="p-2.5 font-extrabold text-kitty-text">${esc(r.customer)}</td>
+                    <td class="p-2.5">${esc(r.phone)}</td>
+                    <td class="p-2.5 text-right font-extrabold text-kitty-deep">${fmtVND(r.totalCollect)}</td>
+                    <td class="p-2.5">${esc(r.desc)}</td>
+                    <td class="p-2.5">${esc(r.weight)}</td>
+                    <td class="p-2.5 text-pink-600">${esc([r.discount, r.note].filter(Boolean).join(' • '))}</td>
+                    <td class="p-2.5 text-center whitespace-nowrap">
+                      ${canEditCurrentPeriod() ? `<button onclick="openGoodsModal('${r.id}')" class="text-sky-600 hover:text-sky-800 mr-2"><i class="fa-solid fa-pen"></i></button>` : ''}
+                      ${isAdmin() ? `<button onclick="deleteGoods('${r.id}')" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="9" class="p-6 text-center text-pink-400">Chưa có đơn hàng tuyến này trong kỳ đã chọn.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openGoodsModal(editId = null) {
+      const rec = editId ? STATE.goods.find(x => x.id === editId) : null;
+      const y = rec ? rec.year : getSelectedYear();
+      const m = rec ? rec.month : (getSelectedMonth() || 1);
+      const customers = [...new Set(STATE.goods.map(x => x.customer).filter(Boolean))];
+      const pickups = [...new Set(STATE.goods.map(x => x.pickup).filter(Boolean))];
+
+      openModal(
+        `<i class="fa-solid fa-box"></i> ${rec ? 'Chỉnh sửa đơn hàng' : 'Nhập đơn hàng mới (Có gợi ý trùng lặp)'}`,
+        `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold block mb-1">Tuyến đường</label>
+            <select id="g-route" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold">
+              <option value="SG_TA" ${(rec?.route || GOODS_SUBTAB)==='SG_TA'?'selected':''}>Sài Gòn → Trị An</option>
+              <option value="TA_SG" ${(rec?.route || GOODS_SUBTAB)==='TA_SG'?'selected':''}>Trị An → Sài Gòn</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Ngày (DD/MM/YYYY)</label>
+            <input id="g-date" value="${esc(rec ? rec.date : `01/${String(m).padStart(2,'0')}/${y}`)}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Điểm lấy hàng (gợi ý)</label>
+            <input id="g-pickup" list="pickup-list" value="${esc(rec?.pickup || 'C.11')}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+            <datalist id="pickup-list">${pickups.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Tên khách hàng (gợi ý trùng lặp)</label>
+            <input id="g-cust" list="cust-list" value="${esc(rec?.customer || '')}" oninput="checkDuplicateCustomer(this.value)" placeholder="Nhập tên khách..." class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+            <datalist id="cust-list">${customers.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+            <div id="dup-warn" class="text-[11px] font-bold text-amber-600 mt-1 hidden"></div>
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Số điện thoại</label>
+            <input id="g-phone" value="${esc(rec?.phone || '')}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Tổng thu (VNĐ)</label>
+            <input id="g-total" type="number" value="${rec?.totalCollect || ''}" placeholder="VD: 60000" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-extrabold text-kitty-deep" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Diễn giải hàng hóa</label>
+            <input id="g-desc" value="${esc(rec?.desc || '')}" placeholder="VD: 1 THÙNG HÀNG" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Trọng lượng / Kích thước</label>
+            <input id="g-weight" value="${esc(rec?.weight || '')}" placeholder="VD: 15KG" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-xs font-bold block mb-1">Ghi chú / Ưu đãi</label>
+            <input id="g-note" value="${esc(rec?.note || '')}" placeholder="VD: VỀ VP - CP..." class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+        </div>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 font-bold text-xs">Hủy</button>
+         <button onclick="saveGoods('${editId || ''}')" class="kitty-btn px-4 py-2 rounded-xl font-bold text-xs">Lưu & Đồng bộ Xe tải</button>`
+      );
+    }
+
+    function checkDuplicateCustomer(val) {
+      const warn = document.getElementById('dup-warn');
+      const v = val.trim().toLowerCase();
+      if (!v) { warn.classList.add('hidden'); return; }
+      const match = STATE.goods.find(x => (x.customer || '').toLowerCase() === v);
+      if (match) {
+        warn.textContent = `💡 Khách quen: Đã từng gửi (${match.desc || 'hàng'}) • SĐT: ${match.phone || 'chưa có'} • Giá gần nhất: ${fmtVND(match.totalCollect)}`;
+        warn.classList.remove('hidden');
+        if (!document.getElementById('g-phone').value && match.phone) {
+          document.getElementById('g-phone').value = match.phone;
+        }
+      } else {
+        warn.classList.add('hidden');
+      }
+    }
+
+    function saveGoods(editId) {
+      const route = document.getElementById('g-route').value;
+      const date = document.getElementById('g-date').value.trim();
+      const pickup = document.getElementById('g-pickup').value.trim();
+      const customer = document.getElementById('g-cust').value.trim();
+      const phone = document.getElementById('g-phone').value.trim();
+      const totalCollect = parseInt(document.getElementById('g-total').value) || 0;
+      const desc = document.getElementById('g-desc').value.trim();
+      const weight = document.getElementById('g-weight').value.trim();
+      const note = document.getElementById('g-note').value.trim();
+      if (!customer) return showToast('Vui lòng nhập tên khách hàng!', 'error');
+
+      const parts = date.split('/');
+      const month = parts.length === 3 ? parseInt(parts[1]) : (getSelectedMonth() || 1);
+      const year = parts.length === 3 ? parseInt(parts[2]) : getSelectedYear();
+
+      if (editId) {
+        const idx = STATE.goods.findIndex(x => x.id === editId);
+        if (idx >= 0) STATE.goods[idx] = { ...STATE.goods[idx], route, date, month, year, pickup, customer, phone, totalCollect, desc, weight, note };
+        saveState(`Sửa đơn hàng ${customer}`);
+      } else {
+        STATE.goods.unshift({ id: uid(), route, date, month, year, pickup, customer, phone, totalCollect, discount: '', surcharge: '', unitPrice: totalCollect, desc, weight, note });
+        saveState(`Thêm đơn hàng ${customer} (${fmtVND(totalCollect)})`);
+      }
+      closeModal();
+      renderActiveTab();
+      showToast('Đã lưu đơn hàng & tự động cập nhật Báo cáo Xe tải!', 'success');
+    }
+
+    function deleteGoods(id) {
+      if (!isAdmin()) return;
+      confirmAction('Xóa đơn hàng', 'Bạn có chắc muốn xóa đơn hàng này?', () => {
+        STATE.goods = STATE.goods.filter(x => x.id !== id);
+        saveState('Xóa 1 đơn hàng');
+        renderActiveTab();
+        showToast('Đã xóa đơn hàng.', 'info');
+      });
+    }
+
+    // =========================================================================
+    // TAB 4: BÁO CÁO XE TẢI (TỰ ĐỘNG ĐỒNG BỘ THEO NGÀY TỪ HÀNG HÓA)
+    // =========================================================================
+    function renderTruck(el) {
+      const y = getSelectedYear(), m = getSelectedMonth();
+      const rows = getSyncedTruckDailyRows(y, m);
+      const sumTA = rows.reduce((s, r) => s + r.trian, 0);
+      const sumSG = rows.reduce((s, r) => s + r.saigon, 0);
+      const sumChi = rows.reduce((s, r) => s + r.expense, 0);
+      const sumThu = rows.reduce((s, r) => s + r.extraIncome, 0);
+      const sumNet = rows.reduce((s, r) => s + r.netTotal, 0);
+
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-kitty-deep"><i class="fa-solid fa-truck-fast mr-2 text-sky-500"></i>Báo Cáo Xe Tải (Đồng Bộ Tự Động Theo Ngày)</h2>
+            <p class="text-xs font-semibold text-pink-500">Trị An: <b>${fmtVND(sumTA)}</b> + Sài Gòn: <b>${fmtVND(sumSG)}</b> + Phát sinh thu: <b>${fmtVND(sumThu)}</b> − Chi: <b>${fmtVND(sumChi)}</b> = <b class="text-kitty-deep text-sm">${fmtVND(sumNet)}</b></p>
+          </div>
+          ${canEditCurrentPeriod() ? `<button onclick="openTruckModal()" class="kitty-btn px-4 py-2 rounded-xl text-xs font-extrabold"><i class="fa-solid fa-plus mr-1"></i>Bổ sung Chi / Phát sinh</button>` : ''}
+        </div>
+
+        <div class="kitty-card p-4">
+          <div class="overflow-x-auto max-h-[540px]">
+            <table class="w-full text-xs text-left border-collapse table-sticky">
+              <thead>
+                <tr class="text-kitty-deep border-b border-pink-200">
+                  <th class="p-2.5">Ngày / Kỳ</th>
+                  <th class="p-2.5 text-right">Hàng Trị An</th>
+                  <th class="p-2.5 text-right">Hàng Sài Gòn</th>
+                  <th class="p-2.5 text-right">Phát sinh thu</th>
+                  <th class="p-2.5 text-right">Chi phí ngày</th>
+                  <th class="p-2.5 text-right">Tổng cuối ngày</th>
+                  <th class="p-2.5">Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pink-100 font-semibold">
+                ${rows.length ? rows.map(r => `
+                  <tr class="hover:bg-pink-50/60">
+                    <td class="p-2.5 font-bold">${esc(r.date)}</td>
+                    <td class="p-2.5 text-right">${fmtVND(r.trian)}</td>
+                    <td class="p-2.5 text-right">${fmtVND(r.saigon)}</td>
+                    <td class="p-2.5 text-right text-emerald-600">${fmtVND(r.extraIncome)}</td>
+                    <td class="p-2.5 text-right text-rose-600">${fmtVND(r.expense)}</td>
+                    <td class="p-2.5 text-right font-extrabold text-kitty-deep">${fmtVND(r.netTotal)}</td>
+                    <td class="p-2.5 text-pink-500">${esc(r.note)}</td>
+                  </tr>
+                `).join('') : `<tr><td colspan="7" class="p-6 text-center text-pink-400">Chưa có báo cáo xe tải trong kỳ này.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openTruckModal() {
+      const y = getSelectedYear(), m = getSelectedMonth() || 1;
+      openModal(
+        `<i class="fa-solid fa-truck-fast"></i> Bổ sung Chi phí / Phát sinh thu theo ngày`,
+        `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold block mb-1">Ngày (DD/MM/YYYY)</label>
+            <input id="t-date" value="01/${String(m).padStart(2,'0')}/${y}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Chi phí trong ngày (VNĐ)</label>
+            <input id="t-chi" type="number" value="0" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Phát sinh thu (VNĐ)</label>
+            <input id="t-thu" type="number" value="0" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="text-xs font-bold block mb-1">Ghi chú</label>
+            <input id="t-note" placeholder="VD: Bốc xếp, cầu đường..." class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" />
+          </div>
+        </div>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 font-bold text-xs">Hủy</button>
+         <button onclick="saveTruck()" class="kitty-btn px-4 py-2 rounded-xl font-bold text-xs">Lưu báo cáo</button>`
+      );
+    }
+
+    function saveTruck() {
+      const date = document.getElementById('t-date').value.trim();
+      const expense = parseInt(document.getElementById('t-chi').value) || 0;
+      const extraIncome = parseInt(document.getElementById('t-thu').value) || 0;
+      const note = document.getElementById('t-note').value.trim();
+      const parts = date.split('/');
+      const month = parts.length === 3 ? parseInt(parts[1]) : (getSelectedMonth() || 1);
+      const year = parts.length === 3 ? parseInt(parts[2]) : getSelectedYear();
+      STATE.truck.push({ id: uid(), year, month, date, trianManual: 0, saigonManual: 0, expense, extraIncome, note });
+      saveState(`Cập nhật chi/thu xe tải ngày ${date}`);
+      closeModal();
+      renderActiveTab();
+      showToast('Đã cập nhật Báo cáo Xe tải!', 'success');
+    }
+
+    // =========================================================================
+    // TAB 5: BÚN ĐẬU & VÉ THÁNG
+    // =========================================================================
+    function renderServices(el) {
+      const tickets = filterByPeriod(STATE.tickets);
+      const bunDau = filterByPeriod(STATE.bunDau);
+      const sumVT = tickets.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const sumBD = bunDau.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-kitty-deep"><i class="fa-solid fa-ticket mr-2"></i>Vé Tháng & Giao Bún Đậu</h2>
+            <p class="text-xs font-semibold text-pink-500">Vé tháng: <b>${fmtVND(sumVT)}</b> (${tickets.length} khách) • Bún đậu: <b>${fmtVND(sumBD)}</b></p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="SERVICES_SUBTAB='TICKET';renderActiveTab()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${SERVICES_SUBTAB==='TICKET'?'kitty-tab-active':'bg-white border border-pink-200 text-pink-700'}">🎫 Vé Tháng</button>
+            <button onclick="SERVICES_SUBTAB='BUNDAU';renderActiveTab()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold ${SERVICES_SUBTAB==='BUNDAU'?'kitty-tab-active':'bg-white border border-pink-200 text-pink-700'}">🥢 Bún Đậu</button>
+            ${canEditCurrentPeriod() ? `<button onclick="${SERVICES_SUBTAB==='TICKET'?'openTicketModal()':'openBunDauModal()'}" class="kitty-btn px-4 py-2 rounded-xl text-xs font-extrabold"><i class="fa-solid fa-plus mr-1"></i>Thêm mới</button>` : ''}
+          </div>
+        </div>
+
+        <div class="kitty-card p-4 overflow-x-auto">
+          ${SERVICES_SUBTAB === 'TICKET' ? `
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-pink-50 text-kitty-deep border-b border-pink-200">
+                  <th class="p-2.5">Tháng</th>
+                  <th class="p-2.5">Họ & Tên khách</th>
+                  <th class="p-2.5">SĐT</th>
+                  <th class="p-2.5 text-center">Số lượt</th>
+                  <th class="p-2.5 text-right">Thành tiền</th>
+                  <th class="p-2.5">Trạng thái</th>
+                  <th class="p-2.5 text-center">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pink-100 font-semibold">
+                ${tickets.length ? tickets.map(r => `
+                  <tr class="hover:bg-pink-50/50">
+                    <td class="p-2.5">T${r.month}/${r.year}</td>
+                    <td class="p-2.5 font-extrabold">${esc(r.name)}</td>
+                    <td class="p-2.5">${esc(r.phone)}</td>
+                    <td class="p-2.5 text-center">${r.turns}</td>
+                    <td class="p-2.5 text-right font-extrabold text-kitty-deep">${fmtVND(r.amount)}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status.includes('ĐÃ')?'bg-emerald-100 text-emerald-700':'bg-rose-100 text-rose-700'}">${esc(r.status)}</span></td>
+                    <td class="p-2.5 text-center">
+                      ${canEditCurrentPeriod() ? `<button onclick="openTicketModal('${r.id}')" class="text-sky-600 mr-2"><i class="fa-solid fa-pen"></i></button>` : ''}
+                      ${isAdmin() ? `<button onclick="deleteTicket('${r.id}')" class="text-rose-500"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="7" class="p-6 text-center text-pink-400">Chưa có dữ liệu vé tháng trong kỳ này.</td></tr>`}
+              </tbody>
+            </table>
+          ` : `
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-pink-50 text-kitty-deep border-b border-pink-200">
+                  <th class="p-2.5">Tháng</th>
+                  <th class="p-2.5 text-center">Bún + Đậu</th>
+                  <th class="p-2.5 text-center">Hộp đựng đậu</th>
+                  <th class="p-2.5 text-center">Mắm tôm</th>
+                  <th class="p-2.5 text-center">Khác</th>
+                  <th class="p-2.5 text-right">Thành tiền</th>
+                  <th class="p-2.5">Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pink-100 font-semibold">
+                ${bunDau.length ? bunDau.map(r => `
+                  <tr class="hover:bg-pink-50/50">
+                    <td class="p-2.5 font-bold">Tháng ${r.month}/${r.year}</td>
+                    <td class="p-2.5 text-center">${r.bunDau}</td>
+                    <td class="p-2.5 text-center">${r.hopDau}</td>
+                    <td class="p-2.5 text-center">${r.mamTom}</td>
+                    <td class="p-2.5 text-center">${r.khac}</td>
+                    <td class="p-2.5 text-right font-extrabold text-kitty-deep">${fmtVND(r.amount)}</td>
+                    <td class="p-2.5">${esc(r.note)}</td>
+                  </tr>
+                `).join('') : `<tr><td colspan="7" class="p-6 text-center text-pink-400">Chưa có dữ liệu bún đậu trong kỳ này.</td></tr>`}
+              </tbody>
+            </table>
+          `}
+        </div>
+      `;
+    }
+
+    function openTicketModal(editId = null) {
+      const rec = editId ? STATE.tickets.find(x => x.id === editId) : null;
+      openModal(
+        `<i class="fa-solid fa-ticket"></i> ${rec ? 'Sửa Vé Tháng' : 'Thêm Vé Tháng'}`,
+        `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2"><label class="text-xs font-bold block mb-1">Họ & Tên khách</label><input id="vt-name" value="${esc(rec?.name || '')}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">SĐT</label><input id="vt-phone" value="${esc(rec?.phone || '')}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Số lượt</label><input id="vt-turns" type="number" value="${rec?.turns || 30}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Thành tiền (VNĐ)</label><input id="vt-amt" type="number" value="${rec?.amount || 3600000}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-extrabold text-kitty-deep" /></div>
+          <div><label class="text-xs font-bold block mb-1">Trạng thái</label><select id="vt-status" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold"><option ${rec?.status==='ĐÃ THANH TOÁN'?'selected':''}>ĐÃ THANH TOÁN</option><option ${rec?.status==='CHƯA THANH TOÁN'?'selected':''}>CHƯA THANH TOÁN</option></select></div>
+        </div>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 font-bold text-xs">Hủy</button>
+         <button onclick="saveTicket('${editId || ''}')" class="kitty-btn px-4 py-2 rounded-xl font-bold text-xs">Lưu</button>`
+      );
+    }
+
+    function saveTicket(editId) {
+      const name = document.getElementById('vt-name').value.trim();
+      const phone = document.getElementById('vt-phone').value.trim();
+      const turns = parseInt(document.getElementById('vt-turns').value) || 0;
+      const amount = parseInt(document.getElementById('vt-amt').value) || 0;
+      const status = document.getElementById('vt-status').value;
+      if (!name) return showToast('Vui lòng nhập tên khách!', 'error');
+      const year = getSelectedYear(), month = getSelectedMonth() || 1;
+      if (editId) {
+        const idx = STATE.tickets.findIndex(x => x.id === editId);
+        if (idx >= 0) STATE.tickets[idx] = { ...STATE.tickets[idx], name, phone, turns, amount, status };
+      } else {
+        STATE.tickets.unshift({ id: uid(), year, month, name, period: `1-30/${String(month).padStart(2,'0')}/${year}`, turns, amount, status, phone });
+      }
+      saveState(`Cập nhật vé tháng ${name}`);
+      closeModal(); renderActiveTab(); showToast('Đã lưu vé tháng!', 'success');
+    }
+
+    function deleteTicket(id) {
+      if (!isAdmin()) return;
+      confirmAction('Xóa vé tháng', 'Xác nhận xóa khách vé tháng này?', () => {
+        STATE.tickets = STATE.tickets.filter(x => x.id !== id);
+        saveState('Xóa 1 khách vé tháng'); renderActiveTab();
+      });
+    }
+
+    function openBunDauModal() {
+      const y = getSelectedYear(), m = getSelectedMonth() || 1;
+      openModal(
+        `<i class="fa-solid fa-bowl-food"></i> Thêm báo cáo Bún Đậu (T${m}/${y})`,
+        `<div class="grid grid-cols-2 gap-3">
+          <div><label class="text-xs font-bold block mb-1">Bún + Đậu</label><input id="bd-1" type="number" value="28" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Hộp đựng đậu</label><input id="bd-2" type="number" value="2" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Mắm tôm</label><input id="bd-3" type="number" value="0" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Thành tiền (VNĐ)</label><input id="bd-amt" type="number" value="1500000" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-extrabold text-kitty-deep" /></div>
+        </div>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 font-bold text-xs">Hủy</button>
+         <button onclick="saveBunDau()" class="kitty-btn px-4 py-2 rounded-xl font-bold text-xs">Lưu</button>`
+      );
+    }
+
+    function saveBunDau() {
+      const year = getSelectedYear(), month = getSelectedMonth() || 1;
+      STATE.bunDau.push({
+        id: uid(), year, month,
+        bunDau: parseInt(document.getElementById('bd-1').value) || 0,
+        hopDau: parseInt(document.getElementById('bd-2').value) || 0,
+        mamTom: parseInt(document.getElementById('bd-3').value) || 0,
+        khac: 0, amount: parseInt(document.getElementById('bd-amt').value) || 0, note: 'Nhập thủ công'
+      });
+      saveState(`Thêm báo cáo Bún Đậu T${month}/${year}`);
+      closeModal(); renderActiveTab(); showToast('Đã lưu báo cáo Bún Đậu!', 'success');
+    }
+
+    // =========================================================================
+    // TAB 6: CHẤM CÔNG & TĂNG CA THEO GIỜ (THỦ CÔNG)
+    // =========================================================================
+    function renderAttendance(el) {
+      const list = filterByPeriod(STATE.attendance);
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-kitty-deep"><i class="fa-solid fa-clock mr-2"></i>Chấm Công & Tăng Ca Theo Giờ (Thủ Công)</h2>
+            <p class="text-xs font-semibold text-pink-500">Tổng đài & Quản trị có thể cộng/trừ ngày công và số giờ tăng ca trực tiếp</p>
+          </div>
+          ${canEditCurrentPeriod() ? `<button onclick="openAttModal()" class="kitty-btn px-4 py-2 rounded-xl text-xs font-extrabold"><i class="fa-solid fa-user-plus mr-1"></i>Thêm nhân viên kỳ này</button>` : ''}
+        </div>
+
+        <div class="kitty-card p-4 overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-pink-50 text-kitty-deep border-b border-pink-200">
+                <th class="p-2.5">Tháng</th>
+                <th class="p-2.5">Họ & Tên Nhân Viên</th>
+                <th class="p-2.5 text-center">Ngày Công</th>
+                <th class="p-2.5 text-center">Tăng Ca (Giờ)</th>
+                <th class="p-2.5">Ghi chú</th>
+                <th class="p-2.5 text-center">Chấm công nhanh</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-pink-100 font-semibold">
+              ${list.length ? list.map(r => `
+                <tr class="hover:bg-pink-50/50">
+                  <td class="p-2.5">T${r.month}/${r.year}</td>
+                  <td class="p-2.5 font-extrabold text-kitty-text">${esc(r.staff)}</td>
+                  <td class="p-2.5 text-center font-extrabold text-sky-700">${r.workDays} công</td>
+                  <td class="p-2.5 text-center font-extrabold text-kitty-deep">${r.otHours} giờ</td>
+                  <td class="p-2.5">${esc(r.note)}</td>
+                  <td class="p-2.5 text-center whitespace-nowrap">
+                    ${canEditCurrentPeriod() ? `
+                      <button onclick="adjustAtt('${r.id}', 0.5, 0)" class="px-2 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-[11px] mr-1">+0.5 công</button>
+                      <button onclick="adjustAtt('${r.id}', 0, 1)" class="px-2 py-1 rounded-lg bg-pink-100 hover:bg-pink-200 text-kitty-deep font-bold text-[11px] mr-1">+1h tăng ca</button>
+                    ` : ''}
+                    ${isAdmin() ? `<button onclick="deleteAtt('${r.id}')" class="text-rose-500 ml-1"><i class="fa-solid fa-trash"></i></button>` : ''}
+                  </td>
+                </tr>
+              `).join('') : `<tr><td colspan="6" class="p-6 text-center text-pink-400">Chưa có dữ liệu chấm công trong kỳ này.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function adjustAtt(id, addDays, addOt) {
+      const rec = STATE.attendance.find(x => x.id === id);
+      if (!rec) return;
+      rec.workDays = Math.round((Number(rec.workDays) + addDays) * 10) / 10;
+      rec.otHours = Math.round((Number(rec.otHours) + addOt) * 10) / 10;
+      saveState(`Chấm công ${rec.staff}: ${rec.workDays} công, ${rec.otHours}h tăng ca`);
+      renderActiveTab();
+      showToast(`Đã cập nhật chấm công cho ${rec.staff}!`, 'success');
+    }
+
+    function openAttModal() {
+      openModal(
+        `<i class="fa-solid fa-clock"></i> Thêm bản ghi chấm công`,
+        `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2"><label class="text-xs font-bold block mb-1">Họ & Tên</label><input id="att-name" placeholder="VD: Nguyễn Thị Yến Nhi" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Ngày công</label><input id="att-days" type="number" step="0.5" value="26" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Giờ tăng ca</label><input id="att-ot" type="number" step="0.5" value="0" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div class="sm:col-span-2"><label class="text-xs font-bold block mb-1">Ghi chú</label><input id="att-note" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+        </div>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 font-bold text-xs">Hủy</button>
+         <button onclick="saveAtt()" class="kitty-btn px-4 py-2 rounded-xl font-bold text-xs">Lưu</button>`
+      );
+    }
+
+    function saveAtt() {
+      const staff = document.getElementById('att-name').value.trim();
+      if (!staff) return showToast('Vui lòng nhập tên nhân viên!', 'error');
+      const year = getSelectedYear(), month = getSelectedMonth() || 1;
+      STATE.attendance.push({
+        id: uid(), year, month, staff,
+        workDays: parseFloat(document.getElementById('att-days').value) || 0,
+        otHours: parseFloat(document.getElementById('att-ot').value) || 0,
+        note: document.getElementById('att-note').value.trim()
+      });
+      saveState(`Thêm chấm công ${staff}`);
+      closeModal(); renderActiveTab(); showToast('Đã lưu chấm công!', 'success');
+    }
+
+    function deleteAtt(id) {
+      if (!isAdmin()) return;
+      STATE.attendance = STATE.attendance.filter(x => x.id !== id);
+      saveState('Xóa 1 bản ghi chấm công'); renderActiveTab();
+    }
+
+    // =========================================================================
+    // TAB 7: NHẬP FILE EXCEL / CSV & ĐỒNG BỘ GOOGLE SHEETS
+    // =========================================================================
+    function renderSync(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Google Sheets Sync -->
+          <div class="kitty-card p-5 space-y-3">
+            <h3 class="text-base font-extrabold text-kitty-deep flex items-center gap-2">
+              <i class="fa-solid fa-table text-emerald-500"></i> Đồng Bộ 2 Chiều Google Sheets
+            </h3>
+            <p class="text-xs font-semibold text-pink-500">Dán đường dẫn Web App Google Apps Script (đuôi <code>/exec</code>) để đồng bộ toàn bộ dữ liệu với Google Sheets của team.</p>
+            <input id="sheet-url-input" value="${esc(STATE.sheetUrl || '')}" placeholder="https://script.google.com/macros/s/.../exec"
+              class="w-full p-2.5 rounded-xl border border-pink-200 bg-pink-50/40 text-xs font-semibold focus:bg-white focus:outline-none focus:border-kitty-pink" />
+            <div class="flex flex-wrap gap-2">
+              <button onclick="saveSheetUrl()" class="px-4 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-kitty-deep font-bold text-xs">Lưu Link</button>
+              <button onclick="pushToGoogleSheet()" class="kitty-btn px-4 py-2 rounded-xl font-bold text-xs"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Đẩy dữ liệu lên Sheet</button>
+              <button onclick="pullFromGoogleSheet()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs"><i class="fa-solid fa-cloud-arrow-down mr-1"></i>Tải dữ liệu từ Sheet</button>
+            </div>
+          </div>
+
+          <!-- Import Excel/CSV -->
+          <div class="kitty-card p-5 space-y-3">
+            <h3 class="text-base font-extrabold text-kitty-deep flex items-center gap-2">
+              <i class="fa-solid fa-file-excel text-emerald-600"></i> Nhập Tài Liệu Excel / CSV & Xuất Báo Cáo
+            </h3>
+            <p class="text-xs font-semibold text-pink-500">Chọn tệp Excel (.xlsx) hoặc CSV để nhập nhanh vào danh mục Dầu hoặc Hàng Hóa, hoặc xuất toàn bộ báo cáo ra Excel.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="import-target" class="p-2 rounded-xl border border-pink-200 text-xs font-bold">
+                <option value="goods_sg">Nhập vào Hàng SG → Trị An</option>
+                <option value="goods_ta">Nhập vào Hàng Trị An → SG</option>
+                <option value="fuel">Nhập vào Công Nợ Dầu</option>
+              </select>
+              <input id="excel-file-input" type="file" accept=".xlsx,.xls,.csv" onchange="handleImportFile(event)"
+                class="text-xs font-semibold file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-pink-100 file:text-kitty-deep file:font-bold" />
+            </div>
+            <div class="pt-2 border-t border-pink-100 flex flex-wrap gap-2">
+              <button onclick="exportAllToExcel()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs">
+                <i class="fa-solid fa-download mr-1"></i>Xuất toàn bộ ra Excel (.xlsx)
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveSheetUrl() {
+      STATE.sheetUrl = document.getElementById('sheet-url-input').value.trim();
+      saveState('Cập nhật link Google Sheets');
+      showToast('Đã lưu link đồng bộ Google Sheets!', 'success');
+    }
+
+    async function pushToGoogleSheet() {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      if (!url) return showToast('Vui lòng dán link Apps Script (/exec) trước!', 'error');
+      STATE.sheetUrl = url;
+      saveState();
+      try {
+        showToast('Đang đẩy dữ liệu lên Google Sheets...', 'info');
+        await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(STATE) });
+        showToast('Đã gửi dữ liệu đồng bộ lên Google Sheets thành công!', 'success');
+      } catch (e) {
+        showToast('Lỗi kết nối Google Sheets: ' + e.message, 'error');
+      }
+    }
+
+    async function pullFromGoogleSheet() {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      if (!url) return showToast('Vui lòng dán link Apps Script (/exec) trước!', 'error');
+      try {
+        showToast('Đang tải dữ liệu từ Google Sheets...', 'info');
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.users && data.fuel) {
+          STATE = Object.assign(getDefaultState(), data);
+          saveState('Tải đồng bộ từ Google Sheets');
+          renderActiveTab();
+          showToast('Đã đồng bộ dữ liệu từ Google Sheets về Web!', 'success');
+        } else {
+          showToast('Sheet chưa có dữ liệu đồng bộ (trạng thái khởi tạo). Hãy bấm "Đẩy dữ liệu lên Sheet" trước.', 'warn');
+        }
+      } catch (e) {
+        showToast('Không thể đọc dữ liệu từ Sheet: ' + e.message, 'error');
+      }
+    }
+
+    function handleImportFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const target = document.getElementById('import-target').value;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const wb = XLSX.read(evt.target.result, { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+          let added = 0;
+          const y = getSelectedYear(), m = getSelectedMonth() || 1;
+          rows.forEach((r, idx) => {
+            if (idx === 0 || !r || r.length < 3) return;
+            if (target === 'fuel') {
+              const plate = String(r[1] || r[2] || '').trim();
+              const liters = parseFloat(String(r[3] || 0).replace(',', '.')) || 0;
+              const amt = parseInt(String(r[6] || r[7] || 0).replace(/[.,\s]/g, '')) || 0;
+              if (plate && liters > 0) {
+                STATE.fuel.unshift({ id: uid(), year: y, month: m, date: String(r[0] || r[1] || `01/${m}/${y}`), plate, fuelType: 'DO 0,01%S', liters, unitPrice: Math.round(amt / liters) || 18000, amount: amt, payment: 'Tiền mặt', note: 'Import Excel' });
+                added++;
+              }
+            } else {
+              const cust = String(r[2] || '').trim();
+              const rawAmt = parseInt(String(r[4] || 0).replace(/[.,\s]/g, '')) || 0;
+              const totalCollect = rawAmt > 0 && rawAmt < 10000 ? rawAmt * 1000 : rawAmt;
+              if (cust && totalCollect > 0) {
+                STATE.goods.unshift({ id: uid(), route: target === 'goods_sg' ? 'SG_TA' : 'TA_SG', year: y, month: m, date: `01/${String(m).padStart(2,'0')}/${y}`, pickup: String(r[1] || 'C.11'), customer: cust, phone: String(r[3] || ''), totalCollect, discount: '', surcharge: '', unitPrice: totalCollect, desc: String(r[8] || ''), weight: String(r[9] || ''), note: 'Import Excel' });
+                added++;
+              }
+            }
+          });
+          saveState(`Nhập ${added} dòng từ file ${file.name}`);
+          showToast(`Đã nhập thành công ${added} dòng từ ${file.name}!`, 'success');
+        } catch (err) {
+          showToast('Lỗi đọc tệp: ' + err.message, 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function exportAllToExcel() {
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(STATE.fuel), 'CongNoDau');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(STATE.goods), 'HangHoa');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(STATE.tickets), 'VeThang');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(STATE.bunDau), 'BunDau');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(STATE.attendance), 'ChamCong');
+      XLSX.writeFile(wb, `Kitty_VanTai_BaoCao_${getSelectedYear()}.xlsx`);
+      showToast('Đã xuất tệp Excel thành công!', 'success');
+    }
+
+    // =========================================================================
+    // TAB 8: QUẢN TRỊ VIÊN (10/10 — TẠO/XÓA TÀI KHOẢN, XEM/ĐỔI MK, KHÓA KỲ)
+    // =========================================================================
+    function renderAdmin(el) {
+      const y = getSelectedYear(), m = getSelectedMonth();
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- User Management -->
+          <div class="kitty-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-kitty-deep"><i class="fa-solid fa-crown text-amber-500 mr-1.5"></i>Quản Lý Tài Khoản & Mật Khẩu</h3>
+              <button onclick="openUserModal()" class="kitty-btn px-3 py-1.5 rounded-xl text-xs font-bold"><i class="fa-solid fa-user-plus mr-1"></i>Tạo tài khoản</button>
+            </div>
+            <div class="space-y-2">
+              ${STATE.users.map(u => `
+                <div class="p-3 rounded-xl bg-pink-50/60 border border-pink-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="font-extrabold text-kitty-text">${esc(u.fullName)} <span class="text-[10px] px-2 py-0.5 rounded-full ${u.role==='admin'?'bg-amber-100 text-amber-800':'bg-pink-100 text-pink-700'}">${u.role==='admin'?'Quản trị 10/10':'Tổng đài 7/10'}</span></div>
+                    <div class="text-pink-600 font-semibold mt-0.5">TK: <b>${esc(u.username)}</b> • MK: <code class="bg-white px-1.5 py-0.5 rounded border border-pink-200 font-bold text-kitty-deep">${esc(u.password)}</code></div>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <button onclick="openUserModal('${u.id}')" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 font-bold">Đổi MK / Quyền</button>
+                    ${u.username !== 'admin' ? `<button onclick="deleteUser('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Xóa</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Advanced Admin Controls -->
+          <div class="kitty-card p-5 space-y-4">
+            <h3 class="text-base font-extrabold text-kitty-deep"><i class="fa-solid fa-sliders mr-1.5"></i>Chức Năng Cao Cấp Quản Trị Viên</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="toggleLockCurrentMonth()" class="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-bold text-xs text-left">
+                <i class="fa-solid fa-lock mr-1.5"></i>${isMonthLocked(y, m) ? 'Mở khóa' : 'Khóa chỉnh sửa'} kỳ hiện tại (${m ? `T${m}/${y}` : `Năm ${y}`})
+              </button>
+              <button onclick="downloadBackupJson()" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold text-xs text-left">
+                <i class="fa-solid fa-shield-halved mr-1.5"></i>Sao lưu toàn bộ hệ thống (.json)
+              </button>
+              <button onclick="resetDemoData()" class="p-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs text-left sm:col-span-2">
+                <i class="fa-solid fa-rotate-left mr-1.5"></i>Khôi phục dữ liệu gốc ban đầu (2023 & 2026)
+              </button>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-extrabold text-pink-500 mb-2">Nhật ký hoạt động gần đây</h4>
+              <div class="max-h-48 overflow-y-auto space-y-1.5 text-[11px] font-semibold">
+                ${(STATE.logs || []).slice(0, 20).map(l => `
+                  <div class="p-2 rounded-lg bg-pink-50/50 border border-pink-100 flex justify-between gap-2">
+                    <span><b>${esc(l.user)}:</b> ${esc(l.action)}</span>
+                    <span class="text-pink-400 whitespace-nowrap">${esc(l.time)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openUserModal(editId = null) {
+      const u = editId ? STATE.users.find(x => x.id === editId) : null;
+      openModal(
+        `<i class="fa-solid fa-user-shield"></i> ${u ? 'Cập nhật tài khoản' : 'Tạo tài khoản mới'}`,
+        `<div class="space-y-3">
+          <div><label class="text-xs font-bold block mb-1">Họ & Tên</label><input id="u-name" value="${esc(u?.fullName || '')}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Tên đăng nhập</label><input id="u-user" value="${esc(u?.username || '')}" ${u?.username==='admin'?'readonly':''} class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Mật khẩu</label><input id="u-pass" value="${esc(u?.password || '')}" class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold" /></div>
+          <div><label class="text-xs font-bold block mb-1">Phân quyền</label>
+            <select id="u-role" ${u?.username==='admin'?'disabled':''} class="w-full p-2 rounded-xl border border-pink-200 text-xs font-semibold">
+              <option value="operator" ${u?.role==='operator'?'selected':''}>Tổng đài viên (7/10)</option>
+              <option value="admin" ${u?.role==='admin'?'selected':''}>Quản trị viên (10/10)</option>
+            </select>
+          </div>
+        </div>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-pink-50 text-pink-700 font-bold text-xs">Hủy</button>
+         <button onclick="saveUser('${editId || ''}')" class="kitty-btn px-4 py-2 rounded-xl font-bold text-xs">Lưu tài khoản</button>`
+      );
+    }
+
+    function saveUser(editId) {
+      const fullName = document.getElementById('u-name').value.trim();
+      const username = document.getElementById('u-user').value.trim();
+      const password = document.getElementById('u-pass').value.trim();
+      const role = document.getElementById('u-role').value;
+      if (!fullName || !username || !password) return showToast('Vui lòng điền đủ thông tin!', 'error');
+      if (editId) {
+        const idx = STATE.users.findIndex(x => x.id === editId);
+        if (idx >= 0) STATE.users[idx] = { ...STATE.users[idx], fullName, username, password, role, power: role === 'admin' ? '10/10' : '7/10' };
+      } else {
+        if (STATE.users.some(x => x.username === username)) return showToast('Tên đăng nhập đã tồn tại!', 'error');
+        STATE.users.push({ id: uid(), fullName, username, password, role, power: role === 'admin' ? '10/10' : '7/10' });
+      }
+      saveState(`Cập nhật tài khoản ${username}`);
+      closeModal(); renderActiveTab(); showToast('Đã lưu tài khoản thành công!', 'success');
+    }
+
+    function deleteUser(id) {
+      confirmAction('Xóa thành viên', 'Bạn chắc chắn muốn xóa tài khoản này?', () => {
+        STATE.users = STATE.users.filter(x => x.id !== id);
+        saveState('Xóa 1 tài khoản thành viên'); renderActiveTab();
+      });
+    }
+
+    function downloadBackupJson() {
+      const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `kitty_vantai_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('Đã tải tệp sao lưu JSON!', 'success');
+    }
+
+    function resetDemoData() {
+      confirmAction('Khôi phục dữ liệu gốc', 'Toàn bộ chỉnh sửa hiện tại sẽ quay về dữ liệu chuẩn 2023 & 2026. Tiếp tục?', () => {
+        STATE = getDefaultState();
+        saveState('Khôi phục dữ liệu gốc');
+        renderActiveTab();
+        showToast('Đã khôi phục dữ liệu chuẩn!', 'success');
+      });
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION, PWA MANIFEST & AUTO-LOGIN
+    // =========================================================================
+    function initDynamicPWAIcon() {
+      try {
+        const svgUrl = document.getElementById('app-favicon')?.getAttribute('href');
+        if (!svgUrl) return;
+        const appleIcon = document.getElementById('app-apple-icon');
+        if (appleIcon) appleIcon.setAttribute('href', svgUrl);
+
+        const manifest = {
+          name: 'Kitty Vận Tải & Điều Phối',
+          short_name: 'Kitty Vận Tải',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#F0F9FF',
+          theme_color: '#0284C7',
+          icons: [
+            { src: svgUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: svgUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) { console.warn('Manifest init error:', e); }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDynamicPWAIcon();
+      loadLocalState();
+      try {
+        const savedAuth = localStorage.getItem(AUTH_KEY);
+        if (savedAuth) {
+          const { username, password } = JSON.parse(savedAuth);
+          const found = STATE.users.find(x => x.username === username && x.password === password);
+          if (found) {
+            CURRENT_USER = found;
+            enterApp();
+            return;
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
